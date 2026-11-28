@@ -180,6 +180,13 @@
       font-weight: 600;
     }
     .btn-amber:hover:not(:disabled) { background: #fef3c7; }
+    .btn-danger {
+      background: var(--sb-red-soft);
+      border-color: var(--sb-red-border);
+      color: var(--sb-red-text);
+      font-weight: 600;
+    }
+    .btn-danger:hover:not(:disabled) { background: #fee2e2; border-color: #fca5a5; color: #7f1d1d; }
     .btn-sm { height: 24px; padding: 0 8px; font-size: 11px; }
     .btn-xs { height: 20px; padding: 0 6px; font-size: 10.5px; border-radius: 4px; }
 
@@ -469,15 +476,15 @@
       overflow: hidden;
     }
     .grid-toolbar {
-      height: 38px;
       min-height: 38px;
-      padding: 0 12px;
+      padding: 6px 12px;
       border-bottom: 1px solid var(--sb-border);
       background: var(--sb-surface-2);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px 10px;
       font-size: 12px;
     }
     .grid-scroll {
@@ -556,12 +563,26 @@
     }
 
     /* Sticky left columns */
-    .sticky-1 { position: sticky; left: 0; z-index: 15; width: 42px; min-width: 42px; text-align: center !important; }
-    .sticky-2 { position: sticky; left: 42px; z-index: 15; width: 38px; min-width: 38px; text-align: center !important; }
-    .sticky-3 { position: sticky; left: 80px; z-index: 15; box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.08); }
+    .sticky-sel { position: sticky; left: 0; z-index: 15; width: 32px; min-width: 32px; text-align: center !important; padding: 4px !important; }
+    .sticky-1 { position: sticky; left: 32px; z-index: 15; width: 38px; min-width: 38px; text-align: center !important; }
+    .sticky-2 { position: sticky; left: 70px; z-index: 15; width: 62px; min-width: 62px; text-align: center !important; padding: 4px 5px !important; }
+    .sticky-3 { position: sticky; left: 132px; z-index: 15; box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.08); }
+    table.sb-table th.sticky-sel,
     table.sb-table th.sticky-1,
     table.sb-table th.sticky-2,
     table.sb-table th.sticky-3 { z-index: 30; }
+
+    .bulk-bar {
+      padding: 6px 12px;
+      background: #fef2f2;
+      border-bottom: 1px solid var(--sb-red-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--sb-red-text);
+    }
 
     .null-val {
       font-family: var(--font-mono);
@@ -933,6 +954,10 @@
               <span class="v-left"><span class="v-dot" style="background:var(--sb-blue);"></span><span>Đơn đã khớp (A ↔ B)</span></span>
               <span class="v-count" id="cntViewMatched">0</span>
             </button>
+            <button class="view-btn" data-view="only_in_a" onclick="setActiveView('only_in_a')">
+              <span class="v-left"><span class="v-dot" style="background:var(--sb-amber);"></span><span>Chỉ có ở File A (thiếu ở B)</span></span>
+              <span class="v-count" id="cntViewOnlyA">0</span>
+            </button>
             <button class="view-btn" data-view="all" onclick="setActiveView('all')">
               <span class="v-left"><span class="v-dot" style="background:#6b7280;"></span><span>Toàn bộ sau gộp (36 cột)</span></span>
               <span class="v-count" id="cntViewAll">0</span>
@@ -967,6 +992,7 @@
             </select>
             <select id="warningTypeFilter" class="ctrl" onchange="renderGrid()">
               <option value="all">Mọi loại cảnh báo</option>
+              <option value="prefix11_collision">Trùng ID 11 ký tự với File A</option>
               <option value="pkg_conflict">Lệch gói / tiền</option>
               <option value="auto_vnd">Thiếu totalVnd (tự tính)</option>
               <option value="invalid_exp_date">Ngày hết hạn lỗi lịch</option>
@@ -986,12 +1012,21 @@
       <!-- DATA GRID -->
       <main class="grid-area">
         <div class="grid-toolbar">
-          <div style="display:flex;align-items:center;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;">
             <strong id="activeViewTitle" style="color:var(--sb-text);">Đơn mới từ Web 1</strong>
             <span class="pill pill-gray font-mono" id="filteredCountLabel">0 dòng</span>
+            <span class="pill pill-blue font-mono hidden" id="reconcileFormula"></span>
           </div>
-          <div style="color:var(--sb-text-muted);font-size:11.5px;">
-            Sửa trực tiếp trên ô (<code class="font-mono">pkgId</code>, <code class="font-mono">totalVnd</code>, <code class="font-mono">expDate</code>, <code class="font-mono">status</code>, <code class="font-mono">info1</code>) hoặc bấm <strong>≡</strong> mở Inspector 36 cột
+          <div style="color:var(--sb-text-muted);font-size:11.5px;white-space:nowrap;">
+            Sửa ô trực tiếp · <strong>≡</strong> Inspector · <strong>✕</strong> Xóa
+          </div>
+        </div>
+
+        <div class="bulk-bar hidden" id="bulkBar">
+          <div>Đã chọn <strong class="font-mono" id="bulkCountLabel">0</strong> đơn</div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button class="btn btn-xs" onclick="clearRowSelection()">Bỏ chọn</button>
+            <button class="btn btn-xs btn-danger" onclick="bulkDeleteSelected()">✕ Xóa các đơn đã chọn</button>
           </div>
         </div>
 
@@ -1029,9 +1064,12 @@
         <button class="btn btn-sm" onclick="closeInspector()">✕ Đóng</button>
       </div>
       <div class="drawer-body" id="inspBody"></div>
-      <div class="drawer-foot">
-        <button class="btn" onclick="closeInspector()">Hủy</button>
-        <button class="btn btn-primary" onclick="saveInspector()">Lưu thay đổi (36 cột)</button>
+      <div class="drawer-foot" style="justify-content:space-between;">
+        <button class="btn btn-danger" id="btnInspDelete" onclick="deleteFromInspector()">✕ Xóa đơn này</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" onclick="closeInspector()">Hủy</button>
+          <button class="btn btn-primary" onclick="saveInspector()">Lưu thay đổi (36 cột)</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1106,7 +1144,10 @@
   </div>
 
   <!-- TOAST -->
-  <div class="toast hidden-toast" id="toast"><span id="toastMsg"></span></div>
+  <div class="toast hidden-toast" id="toast">
+    <span id="toastMsg"></span>
+    <button class="btn btn-xs hidden" id="toastActionBtn" style="background:#ffffff;color:#111827;border-color:#ffffff;font-weight:700;"></button>
+  </div>
 
   <script id="core-engine">
     (function (root) {
@@ -1827,7 +1868,7 @@
         const o = rowObj.order;
         const pkMap = pkgsMap || DEFAULT_PKGS;
         const warnings = [];
-        const carryCodes = new Set(["pkg_conflict", "auto_vnd", "junk_info", "ambiguous_match", "intra_file_dup", "clamped_exp_date", "failed_zero_vnd"]);
+        const carryCodes = new Set(["pkg_conflict", "auto_vnd", "junk_info", "ambiguous_match", "intra_file_dup", "clamped_exp_date", "failed_zero_vnd", "prefix11_collision"]);
         for (const w of (rowObj.warnings || [])) {
           if (carryCodes.has(w.code)) warnings.push(w);
         }
@@ -2024,6 +2065,61 @@
             }
           }
 
+          if (!matchedRowA) {
+            const normB = normalizeFileBOrder(rawB, pkMap, opts);
+            let collisionInfo = null;
+            if (bId.length === 11 && prefix11IndexA.has(bId) && bEmail) {
+              const bHm = bDt.ts ? formatDateTime(bDt.ts).slice(11) : "";
+              const colCands = prefix11IndexA.get(bId).filter((rowA) => {
+                const aEmail = String(rowA.order.email || "").trim().toLowerCase();
+                return aEmail === bEmail;
+              });
+              if (colCands.length > 0) {
+                colCands.sort((x, y) => {
+                  const xZero = x.order.id === `${bId}0` ? 0 : 1;
+                  const yZero = y.order.id === `${bId}0` ? 0 : 1;
+                  if (xZero !== yZero) return xZero - yZero;
+                  const xHm = x.order.createdTs && formatDateTime(x.order.createdTs).slice(11) === bHm ? 0 : 1;
+                  const yHm = y.order.createdTs && formatDateTime(y.order.createdTs).slice(11) === bHm ? 0 : 1;
+                  if (xHm !== yHm) return xHm - yHm;
+                  return Math.abs((x.order.createdTs || 0) - bDt.ts) - Math.abs((y.order.createdTs || 0) - bDt.ts);
+                });
+                const colA = colCands.find((r) => !matchedARows.has(r.uid)) || colCands[0];
+                const aHm = colA.order.createdTs ? formatDateTime(colA.order.createdTs).slice(11) : "";
+                const sameHm = Boolean(bHm && aHm && bHm === aHm);
+                collisionInfo = {
+                  uidA: colA.uid,
+                  idA: colA.order.id,
+                  dateA: colA.order.date || "",
+                  bId,
+                  sameHm
+                };
+                normB.warnings.push({
+                  code: "prefix11_collision",
+                  level: "red",
+                  msg: `Nghi vấn trùng đơn cụt số 0 với ${colA.order.id} ở File A (cùng tiền tố 11 ký tự & email, khác ngày: ${colA.order.date || "—"} vs ${normB.order.date || "—"}${sameHm ? ` · trùng giờ ${bHm}` : ""})`
+                });
+              }
+            }
+            normB.collisionInfo = collisionInfo;
+
+            const key = normB.order.id || `__NOID_${uidSeq}`;
+            if (unmatchedBMap.has(key)) {
+              intraDupCount++;
+              const prev = unmatchedBMap.get(key);
+              const rank = (r) => (r.order.status === "success" ? 3 : r.order.status === "pending" ? 2 : 1);
+              if (rank(normB) > rank(prev)) {
+                normB.warnings.push({ code: "intra_file_dup", level: "amber", msg: `Trùng nội bộ File B (${key}) — đã giữ bản ưu tiên` });
+                unmatchedBMap.set(key, normB);
+              } else {
+                prev.warnings.push({ code: "intra_file_dup", level: "amber", msg: `Trùng nội bộ File B (${key}) — đã bỏ bản trùng` });
+              }
+            } else {
+              unmatchedBMap.set(key, normB);
+            }
+            return;
+          }
+
           if (matchedRowA) {
             matchedARows.add(matchedRowA.uid);
             matchedRowA.rawB = rawB;
@@ -2063,23 +2159,6 @@
               dateA: matchedRowA.order.date,
               dateB: String(rawB.date || "")
             });
-            return;
-          }
-
-          const normB = normalizeFileBOrder(rawB, pkMap, opts);
-          const key = normB.order.id || `__NOID_${uidSeq}`;
-          if (unmatchedBMap.has(key)) {
-            intraDupCount++;
-            const prev = unmatchedBMap.get(key);
-            const rank = (r) => (r.order.status === "success" ? 3 : r.order.status === "pending" ? 2 : 1);
-            if (rank(normB) > rank(prev)) {
-              normB.warnings.push({ code: "intra_file_dup", level: "amber", msg: `Trùng nội bộ File B (${key}) — đã giữ bản ưu tiên` });
-              unmatchedBMap.set(key, normB);
-            } else {
-              prev.warnings.push({ code: "intra_file_dup", level: "amber", msg: `Trùng nội bộ File B (${key}) — đã bỏ bản trùng` });
-            }
-          } else {
-            unmatchedBMap.set(key, normB);
           }
         });
 
@@ -2090,36 +2169,100 @@
           warnings: normB.warnings,
           rawA: null,
           rawB: normB.rawSnapshot,
-          matchInfo: null
+          matchInfo: null,
+          collisionInfo: normB.collisionInfo || null
         }));
 
         const mergedRows = [...rowsA, ...newRows];
-        mergedRows.forEach((r) => {
-          r.warnings = evaluateRowWarnings(r, pkMap, opts);
-        });
-        mergedRows.sort((a, b) => (b.order.createdTs || 0) - (a.order.createdTs || 0));
-
-        const warningRows = mergedRows.filter((r) => r.warnings.length > 0);
-        const schemaReport = evaluateExportSchema(mergedRows, pkMap);
-
-        return {
+        const result = {
           mergedRows,
-          newRows: mergedRows.filter((r) => r.source === "B"),
+          newRows: [],
           matchedPairs,
-          warningRows,
+          onlyInARows: [],
+          warningRows: [],
           linkDiffs,
           stats: {
             totalA: rowsA.length,
             totalB: arrB.length,
-            addedNew: newRows.length,
-            matchedExact: matchedPairs.filter((p) => p.matchType === "exact").length,
-            matchedSmartZero: matchedPairs.filter((p) => p.matchType === "smart_zero").length,
+            addedNew: 0,
+            matchedExact: 0,
+            matchedSmartZero: 0,
+            matchedManual: 0,
+            onlyInACount: 0,
             intraDupSkipped: intraDupCount,
-            warningCount: warningRows.length,
+            warningCount: 0,
             backfilledLinksCount: linkDiffs.filter((d) => d.applied).length,
             availableLinksCount: linkDiffs.length
           },
-          schemaReport
+          schemaReport: null
+        };
+        return recomputeResultDerived(result, pkMap);
+      }
+
+      function recomputeResultDerived(result, pkgsMap) {
+        const pkMap = pkgsMap || DEFAULT_PKGS;
+        result.mergedRows.forEach((r) => {
+          r.warnings = evaluateRowWarnings(r, pkMap);
+        });
+        result.mergedRows.sort((a, b) => (b.order.createdTs || 0) - (a.order.createdTs || 0));
+        const matchedUids = new Set(result.matchedPairs.map((p) => p.uidA));
+        result.newRows = result.mergedRows.filter((r) => r.source === "B");
+        result.onlyInARows = result.mergedRows.filter((r) => r.source === "A" && !matchedUids.has(r.uid));
+        result.warningRows = result.mergedRows.filter((r) => r.warnings.length > 0);
+        result.schemaReport = evaluateExportSchema(result.mergedRows, pkMap);
+
+        result.stats.addedNew = result.newRows.length;
+        result.stats.matchedExact = result.matchedPairs.filter((p) => p.matchType === "exact").length;
+        result.stats.matchedSmartZero = result.matchedPairs.filter((p) => p.matchType === "smart_zero").length;
+        result.stats.matchedManual = result.matchedPairs.filter((p) => p.matchType === "manual_merge").length;
+        result.stats.onlyInACount = result.onlyInARows.length;
+        result.stats.warningCount = result.warningRows.length;
+        return result;
+      }
+
+      function mergeDuplicateIntoTarget(result, dupUid, explicitTargetUid, copyLinks = true, pkgsMap) {
+        const dupIdx = result.mergedRows.findIndex((r) => r.uid === dupUid);
+        if (dupIdx === -1) return null;
+        const dupRow = result.mergedRows[dupIdx];
+        const targetUid = explicitTargetUid
+          || (dupRow.collisionInfo && dupRow.collisionInfo.uidA)
+          || (result.mergedRows.find((r) => r.uid !== dupUid && r.source === "A" && (r.order.id === `${dupRow.order.id}0` || r.order.id.slice(0, 11) === dupRow.order.id)) || {}).uid;
+
+        const targetRow = targetUid ? result.mergedRows.find((r) => r.uid === targetUid) : null;
+        const copiedSlots = [];
+        if (targetRow) {
+          if (copyLinks) {
+            for (const slot of ["info1", "info2", "info3"]) {
+              const aVal = targetRow.order[slot];
+              const bVal = dupRow.order[slot];
+              if ((aVal === null || aVal === "") && bVal && isUrl(bVal)) {
+                targetRow.order[slot] = bVal;
+                copiedSlots.push({ slot, url: bVal });
+              }
+            }
+          }
+          if (!result.matchedPairs.some((p) => p.uidA === targetRow.uid)) {
+            const rawB = dupRow.rawB || dupRow.order;
+            result.matchedPairs.push({
+              uidA: targetRow.uid,
+              idA: targetRow.order.id,
+              rawB,
+              bNormId: dupRow.order.id,
+              matchType: "manual_merge",
+              ambiguous: false,
+              copiedSlots,
+              email: targetRow.order.email,
+              dateA: targetRow.order.date,
+              dateB: String((rawB && rawB.date) || dupRow.order.date || "")
+            });
+          }
+        }
+        result.mergedRows.splice(dupIdx, 1);
+        recomputeResultDerived(result, pkgsMap);
+        return {
+          removedId: dupRow.order.id,
+          targetId: targetRow ? targetRow.order.id : null,
+          copiedSlots
         };
       }
 
@@ -2143,6 +2286,8 @@
         evaluateRowWarnings,
         evaluateExportSchema,
         reconcileAndMerge,
+        recomputeResultDerived,
+        mergeDuplicateIntoTarget,
         isUrl,
         isCnyMethod,
         fmtVnd
@@ -2161,18 +2306,36 @@
         rawB: null,
         result: null,
         activeView: "new",
-        inspUid: null
+        inspUid: null,
+        selectedUids: new Set(),
+        lastUndo: null
       };
 
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-      function showToast(msg) {
+      function showToast(msg, actionLabel, actionFn) {
         const el = $("toast");
+        const actBtn = $("toastActionBtn");
         $("toastMsg").textContent = msg;
+        if (actionLabel && typeof actionFn === "function") {
+          actBtn.textContent = actionLabel;
+          actBtn.classList.remove("hidden");
+          actBtn.onclick = () => {
+            actBtn.classList.add("hidden");
+            el.classList.add("hidden-toast");
+            actionFn();
+          };
+        } else {
+          actBtn.classList.add("hidden");
+          actBtn.onclick = null;
+        }
         el.classList.remove("hidden-toast");
         clearTimeout(window._tTimer);
-        window._tTimer = setTimeout(() => el.classList.add("hidden-toast"), 3200);
+        window._tTimer = setTimeout(() => {
+          el.classList.add("hidden-toast");
+          actBtn.classList.add("hidden");
+        }, actionLabel ? 5500 : 3200);
       }
 
       function setupDropzone(zoneId, fileInputId, textInputId, labelId, statusId, which) {
@@ -2275,6 +2438,8 @@
           backfillLinks: $("optBackfillLinks").checked,
           cleanJunkInfo: $("optCleanJunk").checked
         };
+        state.selectedUids.clear();
+        state.lastUndo = null;
         state.result = C.reconcileAndMerge(parsed.a, parsed.b, state.pkgs, opts);
         refreshAfterMutation();
 
@@ -2291,20 +2456,25 @@
 
       function refreshAfterMutation() {
         if (!state.result) return;
-        const r = state.result;
-        r.mergedRows.forEach((row) => {
-          row.warnings = C.evaluateRowWarnings(row, state.pkgs);
-        });
-        r.mergedRows.sort((a, b) => (b.order.createdTs || 0) - (a.order.createdTs || 0));
-        r.newRows = r.mergedRows.filter((row) => row.source === "B");
-        r.warningRows = r.mergedRows.filter((row) => row.warnings.length > 0);
-        r.schemaReport = C.evaluateExportSchema(r.mergedRows, state.pkgs);
-        r.stats.warningCount = r.warningRows.length;
+        C.recomputeResultDerived(state.result, state.pkgs);
+        const validUids = new Set(state.result.mergedRows.map((r) => r.uid));
+        for (const uid of [...state.selectedUids]) {
+          if (!validUids.has(uid)) state.selectedUids.delete(uid);
+        }
 
         updateKPIs();
         updateMonthOptions();
         updateSchemaUI();
+        updateBulkBar();
         renderGrid();
+      }
+
+      function updateBulkBar() {
+        const bar = $("bulkBar");
+        const n = state.selectedUids.size;
+        if (!bar) return;
+        bar.classList.toggle("hidden", n === 0);
+        if (n > 0) $("bulkCountLabel").textContent = n;
       }
 
       function updateKPIs() {
@@ -2313,13 +2483,18 @@
         $("kpiTotalB").textContent = s.totalB;
         $("kpiNewB").textContent = s.addedNew;
         $("kpiExact").textContent = s.matchedExact;
-        $("kpiSmartZero").textContent = s.matchedSmartZero;
+        $("kpiSmartZero").textContent = s.matchedSmartZero + (s.matchedManual || 0);
         $("kpiWarnings").textContent = s.warningCount;
 
         $("cntViewNew").textContent = state.result.newRows.length;
         $("cntViewWarnings").textContent = state.result.warningRows.length;
         $("cntViewMatched").textContent = state.result.matchedPairs.length;
+        $("cntViewOnlyA").textContent = state.result.onlyInARows.length;
         $("cntViewAll").textContent = state.result.mergedRows.length;
+
+        const formulaEl = $("reconcileFormula");
+        formulaEl.classList.remove("hidden");
+        formulaEl.textContent = `${s.totalA} (A) + ${state.result.newRows.length} (Mới B) = ${state.result.mergedRows.length} · Thiếu ở B: ${state.result.onlyInARows.length}`;
 
         const hasInvalidDates = state.result.mergedRows.some((r) => r.warnings.some((w) => w.code === "invalid_exp_date"));
         $("btnBatchClampDates").classList.toggle("hidden", !hasInvalidDates);
@@ -2383,6 +2558,7 @@
           new: "Đơn mới sẽ thêm từ Web 1 (File B)",
           warnings: "Cảnh báo & Bất thường cần rà soát",
           matched: "Đơn đã khớp (Giữ bản File A — Không thêm trùng)",
+          only_in_a: "Chỉ có ở File A (Thiếu hoặc lệch ở Web 1)",
           all: "Toàn bộ dữ liệu sau gộp (36 cột chuẩn ALL_ORDERS)"
         };
         $("activeViewTitle").textContent = titles[view] || "";
@@ -2429,10 +2605,12 @@
         });
         $("filteredCountLabel").textContent = `${pairs.length} cặp khớp`;
 
+        const allSel = pairs.length > 0 && pairs.every((p) => state.selectedUids.has(p.uidA));
         $("gridHead").innerHTML = `
           <tr>
+            <th class="sticky-sel"><input type="checkbox" ${allSel ? "checked" : ""} onchange="toggleSelectAllVisible(this.checked)" title="Chọn tất cả đang hiển thị" /></th>
             <th class="sticky-1">#</th>
-            <th class="sticky-2">≡</th>
+            <th class="sticky-2">Thao tác</th>
             <th class="sticky-3">ID File A (Chuẩn) <span class="pk-badge">PK</span></th>
             <th>ID File B (Gốc Web 1)</th>
             <th>Loại khớp</th>
@@ -2447,17 +2625,24 @@
         $("gridBody").innerHTML = pairs.map((p, idx) => {
           const tierPill = p.matchType === "smart_zero"
             ? `<span class="pill pill-blue">Smart +0</span>`
-            : `<span class="pill pill-emerald">100% Exact</span>`;
+            : (p.matchType === "manual_merge" ? `<span class="pill pill-blue">Gộp tay +0</span>` : `<span class="pill pill-emerald">100% Exact</span>`);
           const ambPill = p.ambiguous ? ` <span class="pill pill-amber">Multi-cand</span>` : "";
           const rowA = state.result.mergedRows.find((r) => r.uid === p.uidA);
           const vndStr = rowA && rowA.order.totalVnd !== null ? `${C.fmtVnd(rowA.order.totalVnd)}đ` : `<span class="null-val">NULL</span>`;
           const linkNote = p.copiedSlots.length
             ? p.copiedSlots.map((c) => `<span class="pill pill-emerald">${c.slot}</span>`).join(" ")
             : `<span class="null-val">—</span>`;
+          const checked = state.selectedUids.has(p.uidA) ? "checked" : "";
           return `
-            <tr>
+            <tr data-uid="${p.uidA}">
+              <td class="sticky-sel"><input type="checkbox" ${checked} onchange="toggleRowSelect('${p.uidA}', this.checked)" /></td>
               <td class="sticky-1 font-mono" style="color:var(--sb-text-subtle);">${idx + 1}</td>
-              <td class="sticky-2"><button class="btn btn-xs" onclick="openInspector('${p.uidA}')">≡</button></td>
+              <td class="sticky-2">
+                <div style="display:inline-flex;gap:3px;">
+                  <button class="btn btn-xs" onclick="openInspector('${p.uidA}')" title="Mở Inspector 36 cột">≡</button>
+                  <button class="btn btn-xs btn-danger" onclick="deleteRow('${p.uidA}')" title="Xóa đơn này">✕</button>
+                </div>
+              </td>
               <td class="sticky-3 font-mono" style="font-weight:600;">${esc(p.idA)}</td>
               <td class="font-mono">${esc(p.rawB.id)}</td>
               <td>${tierPill}${ambPill}</td>
@@ -2512,18 +2697,22 @@
         return `<span class="font-mono">${esc(val)}</span>`;
       }
 
+      let lastVisibleUids = [];
+
       window.renderGrid = function () {
         const table = $("dataTable");
         const empty = $("emptyState");
         if (!state.result || state.result.mergedRows.length === 0) {
           table.classList.add("hidden");
           empty.classList.remove("hidden");
+          lastVisibleUids = [];
           return;
         }
         table.classList.remove("hidden");
         empty.classList.add("hidden");
 
         if (state.activeView === "matched") {
+          lastVisibleUids = state.result.matchedPairs.map((p) => p.uidA);
           renderMatchedTable();
           return;
         }
@@ -2531,15 +2720,19 @@
         let baseRows = state.result.mergedRows;
         if (state.activeView === "new") baseRows = state.result.newRows;
         else if (state.activeView === "warnings") baseRows = state.result.warningRows;
+        else if (state.activeView === "only_in_a") baseRows = state.result.onlyInARows;
 
         const rows = baseRows.filter(matchesFilters);
+        lastVisibleUids = rows.map((r) => r.uid);
         $("filteredCountLabel").textContent = `${rows.length} dòng`;
 
+        const allSel = rows.length > 0 && rows.every((r) => state.selectedUids.has(r.uid));
         const extraCols = C.TARGET_SCHEMA_COLS.filter((c) => c !== "id");
         $("gridHead").innerHTML = `
           <tr>
+            <th class="sticky-sel"><input type="checkbox" ${allSel ? "checked" : ""} onchange="toggleSelectAllVisible(this.checked)" title="Chọn tất cả đang hiển thị" /></th>
             <th class="sticky-1">#</th>
-            <th class="sticky-2">≡</th>
+            <th class="sticky-2">Thao tác</th>
             <th class="sticky-3"><span class="th-inner"><span class="pk-badge">PK</span> id <span class="col-type">text</span></span></th>
             <th><span class="th-inner">Audit &amp; Sửa nhanh</span></th>
             ${extraCols.map((c) => {
@@ -2562,6 +2755,12 @@
           }).join(" ");
 
           const quickFixes = [];
+          const hasColWarn = row.warnings.some((w) => w.code === "prefix11_collision");
+          if (hasColWarn) {
+            const targetLabel = row.collisionInfo && row.collisionInfo.idA ? row.collisionInfo.idA : "File A";
+            quickFixes.push(`<button class="btn btn-xs btn-danger" onclick="mergeDuplicateIntoA('${row.uid}')" title="Giữ bản ${esc(targetLabel)} ở File A và xóa dòng trùng này">Xóa bản trùng (giữ ${esc(targetLabel)})</button>`);
+            quickFixes.push(`<button class="btn btn-xs" onclick="dismissCollisionWarning('${row.uid}')" title="Xác nhận là 2 đơn riêng biệt và ẩn cảnh báo">Giữ cả 2</button>`);
+          }
           if (o.id && o.id.length === 11) {
             quickFixes.push(`<button class="btn btn-xs btn-amber" onclick="padZeroId('${row.uid}')" title="Thêm 0 cuối ID">+0</button>`);
           }
@@ -2574,10 +2773,17 @@
             ? `<div style="display:flex;align-items:center;gap:4px;">${warnBadges}${quickFixes.join("")}</div>`
             : `<span style="color:var(--sb-emerald-hover);font-size:11px;font-weight:600;">✓ Chuẩn</span>`;
 
+          const checked = state.selectedUids.has(row.uid) ? "checked" : "";
           return `
-            <tr class="${hasWarn ? 'row-warning' : ''}">
+            <tr data-uid="${row.uid}" class="${hasWarn ? 'row-warning' : ''}">
+              <td class="sticky-sel"><input type="checkbox" ${checked} onchange="toggleRowSelect('${row.uid}', this.checked)" /></td>
               <td class="sticky-1 font-mono" style="color:var(--sb-text-subtle);">${idx + 1}</td>
-              <td class="sticky-2"><button class="btn btn-xs" onclick="openInspector('${row.uid}')" title="Mở Inspector 36 cột">≡</button></td>
+              <td class="sticky-2">
+                <div style="display:inline-flex;gap:3px;">
+                  <button class="btn btn-xs" onclick="openInspector('${row.uid}')" title="Mở Inspector 36 cột">≡</button>
+                  <button class="btn btn-xs btn-danger" onclick="deleteRow('${row.uid}')" title="Xóa đơn này">✕</button>
+                </div>
+              </td>
               <td class="sticky-3 font-mono" style="font-weight:600;">
                 <div style="display:flex;align-items:center;gap:5px;">
                   ${srcPill}
@@ -2636,12 +2842,109 @@
         showToast(`Đã cập nhật ${field} cho ${o.id}`);
       };
 
+      function snapshotForUndo(desc) {
+        if (!state.result) return;
+        state.lastUndo = {
+          desc,
+          mergedRows: JSON.parse(JSON.stringify(state.result.mergedRows)),
+          matchedPairs: JSON.parse(JSON.stringify(state.result.matchedPairs))
+        };
+      }
+
+      window.undoLastDelete = function () {
+        if (!state.result || !state.lastUndo) return;
+        const snap = state.lastUndo;
+        state.result.mergedRows = snap.mergedRows;
+        state.result.matchedPairs = snap.matchedPairs;
+        state.lastUndo = null;
+        if (state.inspUid && !findRow(state.inspUid)) closeInspector();
+        refreshAfterMutation();
+        showToast(`Đã hoàn tác: ${snap.desc}`);
+      };
+
+      window.toggleRowSelect = function (uid, checked) {
+        if (checked) state.selectedUids.add(uid);
+        else state.selectedUids.delete(uid);
+        updateBulkBar();
+      };
+
+      window.toggleSelectAllVisible = function (checked) {
+        lastVisibleUids.forEach((uid) => {
+          if (checked) state.selectedUids.add(uid);
+          else state.selectedUids.delete(uid);
+        });
+        updateBulkBar();
+        renderGrid();
+      };
+
+      window.clearRowSelection = function () {
+        state.selectedUids.clear();
+        updateBulkBar();
+        renderGrid();
+      };
+
+      window.deleteRow = function (uid) {
+        const row = findRow(uid);
+        if (!row) return;
+        snapshotForUndo(`Xóa đơn ${row.order.id}`);
+        state.result.mergedRows = state.result.mergedRows.filter((r) => r.uid !== uid);
+        state.result.matchedPairs = state.result.matchedPairs.filter((p) => p.uidA !== uid);
+        state.selectedUids.delete(uid);
+        if (state.inspUid === uid) closeInspector();
+        refreshAfterMutation();
+        showToast(`Đã xóa đơn ${row.order.id}`, "Hoàn tác", window.undoLastDelete);
+      };
+
+      window.bulkDeleteSelected = function () {
+        if (!state.result || state.selectedUids.size === 0) return;
+        const delSet = new Set(state.selectedUids);
+        snapshotForUndo(`Xóa ${delSet.size} đơn`);
+        state.result.mergedRows = state.result.mergedRows.filter((r) => !delSet.has(r.uid));
+        state.result.matchedPairs = state.result.matchedPairs.filter((p) => !delSet.has(p.uidA));
+        if (state.inspUid && delSet.has(state.inspUid)) closeInspector();
+        state.selectedUids.clear();
+        refreshAfterMutation();
+        showToast(`Đã xóa ${delSet.size} đơn đã chọn`, "Hoàn tác", window.undoLastDelete);
+      };
+
+      window.mergeDuplicateIntoA = function (uid, explicitTargetUid) {
+        const row = findRow(uid);
+        if (!row) return;
+        snapshotForUndo(`Gộp/xóa bản trùng ${row.order.id}`);
+        const info = C.mergeDuplicateIntoTarget(state.result, uid, explicitTargetUid, true, state.pkgs);
+        state.selectedUids.delete(uid);
+        if (state.inspUid === uid) closeInspector();
+        refreshAfterMutation();
+        const label = info && info.targetId ? `Đã giữ ${info.targetId} & xóa bản trùng ${info.removedId}` : `Đã xóa đơn ${row.order.id}`;
+        showToast(label, "Hoàn tác", window.undoLastDelete);
+      };
+
+      window.dismissCollisionWarning = function (uid) {
+        const row = findRow(uid);
+        if (!row) return;
+        row.warnings = row.warnings.filter((w) => w.code !== "prefix11_collision");
+        row.collisionInfo = null;
+        refreshAfterMutation();
+        if (state.inspUid === uid) openInspector(uid);
+        showToast(`Đã giữ cả 2 đơn và ẩn cảnh báo cho ${row.order.id}`);
+      };
+
+      window.deleteFromInspector = function () {
+        if (!state.inspUid) return;
+        window.deleteRow(state.inspUid);
+      };
+
       window.padZeroId = function (uid) {
         const row = findRow(uid);
         if (!row) return;
         const nextId = row.order.id + "0";
-        if (state.result.mergedRows.some((r) => r.uid !== uid && r.order.id === nextId)) {
-          showToast(`Không thể bù 0: mã ${nextId} đã tồn tại!`);
+        const existing = state.result.mergedRows.find((r) => r.uid !== uid && r.order.id === nextId);
+        if (existing) {
+          showToast(
+            `Không thể bù 0: mã ${nextId} đã tồn tại ở File ${existing.source}!`,
+            "Gộp & Xóa bản trùng",
+            () => window.mergeDuplicateIntoA(uid, existing.uid)
+          );
           return;
         }
         row.order.id = nextId;
@@ -2704,6 +3007,7 @@
               <div style="font-weight:700;font-size:11.5px;color:var(--sb-amber-text);">Cảnh báo cần kiểm tra (${row.warnings.length}):</div>
               ${row.warnings.map((w) => `<div style="font-size:11.5px;color:var(--sb-text-2);">• ${esc(w.msg)}</div>`).join("")}
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
+                ${row.warnings.some((w) => w.code === "prefix11_collision") ? `<button class="btn btn-xs btn-danger" onclick="mergeDuplicateIntoA('${uid}')">Gộp &amp; Xóa bản trùng (giữ ${esc((row.collisionInfo && row.collisionInfo.idA) || "File A")})</button><button class="btn btn-xs" onclick="dismissCollisionWarning('${uid}')">Giữ cả 2 (bỏ cảnh báo)</button>` : ""}
                 ${o.id && o.id.length === 11 ? `<button class="btn btn-xs btn-amber" onclick="padZeroId('${uid}')">Bù số 0 → ${esc(o.id)}0</button>` : ""}
                 ${o.expDate && !C.validateDmy(o.expDate).valid && C.validateDmy(o.expDate).clamped ? `<button class="btn btn-xs btn-amber" onclick="clampExpDate('${uid}')">Sửa expDate → ${C.validateDmy(o.expDate).clamped}</button>` : ""}
               </div>
@@ -2978,9 +3282,13 @@
         state.rawA = null;
         state.rawB = null;
         state.result = null;
-        ["kpiTotalA", "kpiTotalB", "kpiNewB", "kpiExact", "kpiSmartZero", "kpiWarnings", "cntViewNew", "cntViewWarnings", "cntViewMatched", "cntViewAll"].forEach((id) => {
+        state.selectedUids.clear();
+        state.lastUndo = null;
+        ["kpiTotalA", "kpiTotalB", "kpiNewB", "kpiExact", "kpiSmartZero", "kpiWarnings", "cntViewNew", "cntViewWarnings", "cntViewMatched", "cntViewOnlyA", "cntViewAll"].forEach((id) => {
           $(id).textContent = "0";
         });
+        $("reconcileFormula").classList.add("hidden");
+        $("bulkBar").classList.add("hidden");
         $("schemaBadge").className = "pill pill-gray";
         $("schemaBadge").textContent = "Chưa nạp dữ liệu";
         $("btnPreviewJson").disabled = true;
