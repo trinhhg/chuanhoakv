@@ -38,7 +38,7 @@
       --sb-blue-soft: #eff6ff;
       --sb-blue-border: #bfdbfe;
       --sb-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
-      --sb-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+      --sb-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -73,7 +73,7 @@
       overflow: hidden;
     }
 
-    /* Top Bar (Supabase Studio 48px) */
+    /* Top Bar */
     .topbar {
       min-height: 48px;
       background: var(--sb-surface);
@@ -89,8 +89,9 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
+      flex-wrap: wrap;
     }
     .sb-brand {
       width: 26px;
@@ -139,7 +140,7 @@
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       height: 30px;
       padding: 0 11px;
       border-radius: 6px;
@@ -180,6 +181,13 @@
       font-weight: 600;
     }
     .btn-amber:hover:not(:disabled) { background: #fef3c7; }
+    .btn-blue {
+      background: var(--sb-blue-soft);
+      border-color: var(--sb-blue-border);
+      color: #1e40af;
+      font-weight: 600;
+    }
+    .btn-blue:hover:not(:disabled) { background: #dbeafe; }
     .btn-danger {
       background: var(--sb-red-soft);
       border-color: var(--sb-red-border);
@@ -189,6 +197,31 @@
     .btn-danger:hover:not(:disabled) { background: #fee2e2; border-color: #fca5a5; color: #7f1d1d; }
     .btn-sm { height: 24px; padding: 0 8px; font-size: 11px; }
     .btn-xs { height: 20px; padding: 0 6px; font-size: 10.5px; border-radius: 4px; }
+
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--sb-border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--sb-surface);
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      padding: 0 8px;
+      height: 24px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--sb-text-muted);
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--sb-border); }
+    .seg-btn.active {
+      background: var(--sb-emerald-soft);
+      color: var(--sb-emerald-text);
+      font-weight: 600;
+    }
 
     .pill {
       display: inline-flex;
@@ -207,17 +240,42 @@
     .pill-blue { background: var(--sb-blue-soft); color: #1e40af; border-color: var(--sb-blue-border); }
     .pill-gray { background: var(--sb-surface-3); color: var(--sb-text-muted); border-color: var(--sb-border); }
 
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .sync-dot.ok { background: var(--sb-emerald); }
+    .sync-dot.cache { background: var(--sb-blue); }
+    .sync-dot.warn { background: var(--sb-amber); }
+
+    /* Collapsed Import Bar */
+    .import-collapsed-bar {
+      background: var(--sb-surface-2);
+      border-bottom: 1px solid var(--sb-border);
+      padding: 5px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--sb-text-2);
+    }
+
     /* Import Dock */
     .import-dock {
       background: var(--sb-surface);
       border-bottom: 1px solid var(--sb-border);
-      padding: 12px 14px;
+      padding: 10px 14px;
       z-index: 30;
     }
     .import-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 290px;
-      gap: 12px;
+      grid-template-columns: 1fr 1fr 295px;
+      gap: 10px;
       align-items: stretch;
     }
     @media (max-width: 1100px) {
@@ -227,10 +285,10 @@
       border: 1px solid var(--sb-border);
       border-radius: 8px;
       background: var(--sb-surface-2);
-      padding: 10px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       transition: border-color 0.15s, background 0.15s;
     }
     .drop-card.dragover {
@@ -256,7 +314,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 6px 10px;
+      padding: 5px 9px;
       border: 1px dashed var(--sb-border-strong);
       border-radius: 6px;
       background: var(--sb-surface);
@@ -270,7 +328,7 @@
     }
     .json-input {
       width: 100%;
-      height: 82px;
+      height: 76px;
       resize: vertical;
       border: 1px solid var(--sb-border);
       border-radius: 6px;
@@ -289,16 +347,16 @@
       border: 1px solid var(--sb-border);
       border-radius: 8px;
       background: var(--sb-surface-2);
-      padding: 10px 12px;
+      padding: 9px 11px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 9px;
     }
     .opt-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
     .opt-item {
       display: flex;
@@ -320,32 +378,40 @@
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 8px;
-      padding: 8px 14px;
+      padding: 7px 14px;
       background: var(--sb-bg);
       border-bottom: 1px solid var(--sb-border);
     }
-    @media (max-width: 1024px) {
+    @media (max-width: 1100px) {
       .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .kpi-card {
       background: var(--sb-surface);
       border: 1px solid var(--sb-border);
       border-radius: 7px;
-      padding: 7px 10px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       cursor: pointer;
       transition: border-color 0.12s;
+      min-width: 0;
     }
     .kpi-card:hover { border-color: var(--sb-border-strong); }
     .kpi-card.kpi-emerald { border-color: var(--sb-emerald-border); background: #f6fefb; }
     .kpi-card.kpi-warn { border-color: var(--sb-amber-border); background: #fffdf5; }
-    .kpi-label { font-size: 11px; color: var(--sb-text-muted); font-weight: 500; }
-    .kpi-val { font-size: 16px; font-weight: 700; font-family: var(--font-mono); color: var(--sb-text); }
+    .kpi-card.kpi-blue { border-color: var(--sb-blue-border); background: #f5f9ff; }
+    .kpi-meta { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .kpi-label { font-size: 11px; color: var(--sb-text-muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-sub { font-size: 10px; font-family: var(--font-mono); color: var(--sb-text-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-val { font-size: 16px; font-weight: 700; font-family: var(--font-mono); color: var(--sb-text); flex-shrink: 0; }
     .kpi-emerald .kpi-val { color: var(--sb-emerald-hover); }
     .kpi-warn .kpi-val { color: var(--sb-amber); }
+    .kpi-blue .kpi-val { color: var(--sb-blue); }
 
     /* Workspace Main Area */
     .workspace {
@@ -356,19 +422,39 @@
       position: relative;
     }
 
-    /* Left Sidebar (Supabase Studio 1:1) */
+    /* Left Sidebar */
     .sidebar {
-      width: 244px;
-      min-width: 244px;
+      width: 248px;
+      min-width: 248px;
       background: var(--sb-surface);
       border-right: 1px solid var(--sb-border);
       display: flex;
       flex-direction: column;
       overflow-y: auto;
       padding: 10px;
-      gap: 14px;
+      gap: 12px;
+      z-index: 35;
     }
     .sidebar.collapsed { display: none; }
+    .sidebar-mobile-backdrop {
+      display: none;
+    }
+    @media (max-width: 960px) {
+      .sidebar:not(.collapsed) {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        box-shadow: var(--sb-shadow-lg);
+      }
+      .sidebar-mobile-backdrop.open {
+        display: block;
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.25);
+        z-index: 30;
+      }
+    }
     .sb-section-title {
       font-size: 10.5px;
       font-weight: 700;
@@ -377,6 +463,9 @@
       color: var(--sb-text-subtle);
       padding: 0 6px;
       margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
     .view-nav {
       display: flex;
@@ -434,7 +523,7 @@
     .filter-group {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       padding: 0 2px;
     }
     .ctrl {
@@ -494,7 +583,7 @@
       background: var(--sb-surface);
     }
 
-    /* Supabase 1:1 Data Table */
+    /* Data Table */
     table.sb-table {
       width: max-content;
       min-width: 100%;
@@ -509,7 +598,7 @@
       background: var(--sb-surface-2);
       border-bottom: 1px solid var(--sb-border-strong);
       border-right: 1px solid var(--sb-border);
-      height: 36px;
+      height: 34px;
       padding: 0 10px;
       text-align: left;
       font-weight: 600;
@@ -517,10 +606,17 @@
       white-space: nowrap;
       user-select: none;
     }
+    th.th-sortable { cursor: pointer; }
+    th.th-sortable:hover { background: var(--sb-surface-3); color: var(--sb-text); }
     .th-inner {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+    }
+    .sort-ind {
+      font-size: 10px;
+      color: var(--sb-emerald-hover);
+      font-weight: 700;
     }
     .col-type {
       font-family: var(--font-mono);
@@ -605,6 +701,7 @@
       color: var(--sb-text);
       padding: 0 4px;
       outline: none;
+      max-width: 220px;
     }
     .cell-edit-select:focus { border-color: var(--sb-emerald); }
     .cell-edit-input {
@@ -640,10 +737,10 @@
 
     /* Empty state */
     .empty-state {
-      padding: 64px 20px;
+      padding: 56px 20px;
       text-align: center;
       color: var(--sb-text-muted);
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
     }
     .empty-icon {
@@ -659,7 +756,7 @@
       justify-content: center;
     }
 
-    /* Right Slide-over Row Inspector Drawer (Supabase 1:1) */
+    /* Right Slide-over Row Inspector Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -669,7 +766,7 @@
       justify-content: flex-end;
     }
     .drawer {
-      width: 500px;
+      width: 510px;
       max-width: 96vw;
       height: 100%;
       background: var(--sb-surface);
@@ -726,6 +823,9 @@
       align-items: center;
       gap: 8px;
     }
+    @media (max-width: 520px) {
+      .field-row { grid-template-columns: 1fr; gap: 3px; }
+    }
     .field-label {
       font-family: var(--font-mono);
       font-size: 11.5px;
@@ -748,9 +848,9 @@
       padding: 16px;
     }
     .modal {
-      width: 920px;
+      width: 940px;
       max-width: 96vw;
-      max-height: 90vh;
+      max-height: 92vh;
       background: var(--sb-surface);
       border: 1px solid var(--sb-border);
       border-radius: 10px;
@@ -768,6 +868,7 @@
       justify-content: space-between;
       font-weight: 600;
       font-size: 13.5px;
+      gap: 8px;
     }
     .modal-body {
       padding: 14px 16px;
@@ -784,13 +885,41 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
+    }
+
+    /* PKGS Manager Panel */
+    .kv-sync-panel {
+      border: 1px solid var(--sb-emerald-border);
+      background: #f6fefb;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pkg-form-grid {
+      display: grid;
+      grid-template-columns: 110px 1.2fr 0.9fr 95px 75px 75px;
+      gap: 6px;
+      align-items: end;
+    }
+    @media (max-width: 780px) {
+      .pkg-form-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .mini-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--sb-text-muted);
+      margin-bottom: 3px;
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 18px;
+      top: 56px;
       right: 18px;
       z-index: 90;
       background: #111827;
@@ -803,11 +932,12 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      max-width: calc(100vw - 36px);
       transition: opacity 0.18s, transform 0.18s;
     }
     .toast.hidden-toast {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(-10px);
       pointer-events: none;
     }
   </style>
@@ -832,14 +962,33 @@
       </div>
 
       <div class="topbar-actions">
+        <button class="btn btn-blue" id="btnAddOrder" onclick="openAddOrderModal()" title="Thêm đơn hàng mới thủ công (chuẩn 36 cột)">+ Thêm đơn</button>
         <button class="btn" id="btnToggleDock" onclick="toggleImportDock()" title="Ẩn/Hiện khung nạp 2 File JSON">Nạp 2 File</button>
-        <button class="btn" id="btnOpenPkgs" onclick="openPkgsModal()" title="Cấu hình bảng gói chuẩn PKGS">PKGS (<span id="pkgsCount">11</span>)</button>
+        <button class="btn" id="btnOpenPkgs" onclick="openPkgsModal()" title="Đồng bộ gói động từ KV & quản lý PKGS">
+          <span class="sync-dot cache" id="pkgsSyncDot"></span>
+          <span>PKGS (<span id="pkgsCount">13</span>)</span>
+          <span id="pkgsSyncTag" class="font-mono" style="font-size:10px;color:var(--sb-text-muted);">Cache</span>
+        </button>
         <button class="btn btn-amber hidden" id="btnBatchClampDates" onclick="batchClampInvalidDates()" title="Sửa hàng loạt ngày không tồn tại trên lịch">Sửa ngày lỗi</button>
         <button class="btn" id="btnPreviewJson" onclick="openJsonModal()" title="Xem trước JSON và kiểm tra 36 cột" disabled>Check 36 cột</button>
         <button class="btn" id="btnCopyJson" onclick="copyMergedJson()" disabled>Copy JSON</button>
         <button class="btn btn-primary" id="btnExportJson" onclick="downloadMergedJson()" title="Tải về file ALL_ORDERS_MERGED_YYYY_MM_DD.json" disabled>Xuất MERGED.json</button>
       </div>
     </header>
+
+    <!-- COLLAPSED 1-LINE IMPORT BAR -->
+    <div class="import-collapsed-bar hidden" id="importCollapsedBar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="pill pill-emerald font-mono" id="collapsedSummaryA">File A: 0</span>
+        <span>+</span>
+        <span class="pill pill-blue font-mono" id="collapsedSummaryB">File B: 0</span>
+        <span id="collapsedSummaryStatus" style="color:var(--sb-text-muted);">Đã đối chiếu &amp; thu gọn khung nạp file</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button class="btn btn-xs" onclick="ensureDockOpen()">Mở nạp 2 file</button>
+        <button class="btn btn-xs btn-primary" onclick="runReconcile()">Chạy lại đối chiếu</button>
+      </div>
+    </div>
 
     <!-- COLLAPSIBLE 2-FILE DROPZONE & OPTIONS DOCK -->
     <section class="import-dock" id="importDock">
@@ -866,16 +1015,16 @@
           <div class="drop-header">
             <div class="drop-title">
               <span class="pill pill-blue">File B</span>
-              <span>JSON thô Web 1 Production cũ</span>
+              <span>JSON thô Web 1 / Dropbox / Backup khác</span>
             </div>
             <span class="pill pill-gray font-mono" id="fileBStatus">0 đơn</span>
           </div>
           <label class="drop-zone-bar" for="fileB">
-            <span id="fileBLabel">Kéo thả file Web 1 Raw JSON vào đây hoặc bấm chọn file...</span>
+            <span id="fileBLabel">Kéo thả file JSON thô vào đây hoặc bấm chọn file...</span>
             <span class="font-mono" style="color:var(--sb-blue);font-weight:600;">.json</span>
           </label>
           <input type="file" id="fileB" accept=".json,application/json" class="hidden" />
-          <textarea id="inputB" class="json-input" placeholder='Hoặc dán trực tiếp mảng JSON thô Web 1 (có đơn mới / đơn cụt số 0 / thiếu totalVnd)...'></textarea>
+          <textarea id="inputB" class="json-input" placeholder='Hoặc dán trực tiếp mảng JSON thô (có đơn mới / đơn cụt số 0 / gói mới / thiếu totalVnd)...'></textarea>
         </div>
 
         <!-- Options & Execute -->
@@ -910,40 +1059,59 @@
     <!-- KPI DASHBOARD STRIP -->
     <section class="kpi-strip" id="kpiStrip">
       <div class="kpi-card" onclick="setActiveView('all')">
-        <span class="kpi-label">Tổng đơn File A</span>
+        <div class="kpi-meta">
+          <span class="kpi-label">File A (giữ sau lọc trùng)</span>
+          <span class="kpi-sub" id="kpiSubA">0 đơn success · 0đ</span>
+        </div>
         <span class="kpi-val" id="kpiTotalA">0</span>
       </div>
       <div class="kpi-card" onclick="setActiveView('all')">
-        <span class="kpi-label">Tổng đơn File B</span>
+        <div class="kpi-meta">
+          <span class="kpi-label">File B (nạp thô)</span>
+          <span class="kpi-sub" id="kpiSubB">Trùng nội bộ: 0</span>
+        </div>
         <span class="kpi-val" id="kpiTotalB">0</span>
       </div>
       <div class="kpi-card kpi-emerald" onclick="setActiveView('new')">
-        <span class="kpi-label">+ Đơn mới từ File B</span>
+        <div class="kpi-meta">
+          <span class="kpi-label">+ Đơn mới từ B</span>
+          <span class="kpi-sub" id="kpiSubNewB">0 đơn success · 0đ</span>
+        </div>
         <span class="kpi-val" id="kpiNewB">0</span>
       </div>
       <div class="kpi-card" onclick="setActiveView('matched')">
-        <span class="kpi-label">Khớp ID 100%</span>
+        <div class="kpi-meta">
+          <span class="kpi-label">Khớp chống trùng</span>
+          <span class="kpi-sub" id="kpiSubMatched">0 exact · 0 bù 0</span>
+        </div>
         <span class="kpi-val" id="kpiExact">0</span>
       </div>
-      <div class="kpi-card" onclick="setActiveView('matched')">
-        <span class="kpi-label">Khớp bù số 0 đuôi</span>
+      <div class="kpi-card kpi-blue" onclick="setActiveView('all')">
+        <div class="kpi-meta">
+          <span class="kpi-label">= Tổng sau gộp</span>
+          <span class="kpi-sub" id="kpiSubMerged">0 đơn success · 0đ</span>
+        </div>
         <span class="kpi-val" id="kpiSmartZero">0</span>
       </div>
       <div class="kpi-card kpi-warn" onclick="setActiveView('warnings')">
-        <span class="kpi-label">Đơn có cảnh báo</span>
+        <div class="kpi-meta">
+          <span class="kpi-label">Cần rà soát</span>
+          <span class="kpi-sub" id="kpiSubWarn">0 đơn có cảnh báo</span>
+        </div>
         <span class="kpi-val" id="kpiWarnings">0</span>
       </div>
     </section>
 
     <!-- MAIN WORKSPACE -->
     <div class="workspace">
+      <div class="sidebar-mobile-backdrop" id="sidebarMobileBackdrop" onclick="toggleSidebar(true)"></div>
       <!-- LEFT SUPABASE SIDEBAR -->
       <aside class="sidebar" id="sidebar">
         <div>
           <div class="sb-section-title">Audit Views</div>
           <div class="view-nav">
             <button class="view-btn active" data-view="new" onclick="setActiveView('new')">
-              <span class="v-left"><span class="v-dot" style="background:var(--sb-emerald);"></span><span>Đơn mới từ Web 1</span></span>
+              <span class="v-left"><span class="v-dot" style="background:var(--sb-emerald);"></span><span>Đơn mới từ File B</span></span>
               <span class="v-count" id="cntViewNew">0</span>
             </button>
             <button class="view-btn" data-view="warnings" onclick="setActiveView('warnings')">
@@ -966,35 +1134,41 @@
         </div>
 
         <div>
-          <div class="sb-section-title">Quick Filters</div>
+          <div class="sb-section-title">
+            <span>Quick Filters</span>
+            <button class="btn btn-xs hidden" id="btnResetFilters" onclick="resetFilters()">Xóa lọc</button>
+          </div>
           <div class="filter-group">
-            <input type="text" id="searchInput" class="ctrl" oninput="renderGrid()" placeholder="Tìm ID, email, tên, link..." />
-            <select id="statusFilter" class="ctrl" onchange="renderGrid()">
+            <input type="text" id="searchInput" class="ctrl" oninput="onFilterChanged()" placeholder="Tìm ID, email, tên, link..." />
+            <select id="statusFilter" class="ctrl" onchange="onFilterChanged()">
               <option value="all">Tất cả trạng thái</option>
               <option value="success">success</option>
               <option value="pending">pending</option>
               <option value="failed">failed</option>
             </select>
-            <select id="monthFilter" class="ctrl" onchange="renderGrid()">
+            <select id="monthFilter" class="ctrl" onchange="onFilterChanged()">
               <option value="all">Tất cả tháng (UTC+7)</option>
             </select>
-            <select id="methodFilter" class="ctrl" onchange="renderGrid()">
+            <select id="methodFilter" class="ctrl" onchange="onFilterChanged()">
               <option value="all">Tất cả thanh toán</option>
               <option value="bank">Ngân hàng VN</option>
               <option value="alipay">Alipay</option>
               <option value="weixin">Weixin / WeChat</option>
               <option value="manual">Manual</option>
             </select>
-            <select id="pkgTypeFilter" class="ctrl" onchange="renderGrid()">
+            <select id="pkgTypeFilter" class="ctrl" onchange="onFilterChanged()">
               <option value="all">Tất cả gói cước</option>
               <option value="new">Gói giá hiện tại</option>
-              <option value="old">Gói giá cũ (o1, o2, o3)</option>
+              <option value="old">Gói giá cũ (Lịch sử)</option>
             </select>
-            <select id="warningTypeFilter" class="ctrl" onchange="renderGrid()">
+            <select id="warningTypeFilter" class="ctrl" onchange="onFilterChanged()">
               <option value="all">Mọi loại cảnh báo</option>
               <option value="prefix11_collision">Trùng ID 11 ký tự với File A</option>
+              <option value="possible_dup">Nghi vấn trùng (email/giờ/tiền)</option>
+              <option value="unknown_pkg">Chưa khớp gói PKGS</option>
               <option value="pkg_conflict">Lệch gói / tiền</option>
               <option value="auto_vnd">Thiếu totalVnd (tự tính)</option>
+              <option value="zero_vnd_success">Đơn success 0đ</option>
               <option value="invalid_exp_date">Ngày hết hạn lỗi lịch</option>
               <option value="short_id_11">ID &lt; 12 ký tự (cụt 0)</option>
               <option value="junk_info">info1..3 chứa text rác</option>
@@ -1013,12 +1187,19 @@
       <main class="grid-area">
         <div class="grid-toolbar">
           <div style="display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;">
-            <strong id="activeViewTitle" style="color:var(--sb-text);">Đơn mới từ Web 1</strong>
+            <strong id="activeViewTitle" style="color:var(--sb-text);">Đơn mới sẽ thêm từ File B</strong>
             <span class="pill pill-gray font-mono" id="filteredCountLabel">0 dòng</span>
             <span class="pill pill-blue font-mono hidden" id="reconcileFormula"></span>
+            <button class="btn btn-xs btn-amber hidden" id="btnQuickBatchDedupe" onclick="batchMergeSureDuplicates()">Gộp nhanh bản trùng (0)</button>
           </div>
-          <div style="color:var(--sb-text-muted);font-size:11.5px;white-space:nowrap;">
-            Sửa ô trực tiếp · <strong>≡</strong> Inspector · <strong>✕</strong> Xóa
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="seg-group" title="Chuyển chế độ hiển thị cột (khi xuất JSON vẫn luôn đủ 36 cột)">
+              <button class="seg-btn active" id="btnColModeCompact" onclick="setColMode('compact')">Gọn (12 cột)</button>
+              <button class="seg-btn" id="btnColModeFull" onclick="setColMode('full')">Đủ 36 cột</button>
+            </div>
+            <span style="color:var(--sb-text-muted);font-size:11.5px;white-space:nowrap;">
+              <strong>≡</strong> Inspector · <strong>✕</strong> Xóa
+            </span>
           </div>
         </div>
 
@@ -1041,12 +1222,15 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
             </div>
             <div style="font-size:15px;font-weight:700;color:var(--sb-text);margin-bottom:6px;">
-              Sẵn sàng đối chiếu File A (Supabase) &amp; File B (Web 1 Raw)
+              Sẵn sàng đối chiếu File A (Supabase) &amp; File B (Dropbox / Web cũ)
             </div>
             <div style="font-size:12.5px;color:var(--sb-text-muted);margin-bottom:14px;">
-              Kéo thả hoặc dán 2 file JSON vào khung phía trên rồi bấm <strong>Phân tích &amp; Đối chiếu 2 File</strong> để tìm đơn thiếu, khớp thông minh đơn cụt số 0 và chuẩn hóa 36 cột.
+              Bảng gói <strong>PKGS</strong> tự đồng bộ từ KV của trang chính. Kéo thả hoặc dán 2 file JSON vào khung phía trên rồi bấm <strong>Phân tích &amp; Đối chiếu 2 File</strong> để lọc trùng, tính tiền/ngày và chuẩn hóa 36 cột.
             </div>
-            <button class="btn btn-primary" onclick="ensureDockOpen()">Mở khung nạp 2 file JSON</button>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="ensureDockOpen()">Mở khung nạp 2 file JSON</button>
+              <button class="btn btn-blue" onclick="openAddOrderModal()">+ Thêm đơn mới thủ công</button>
+            </div>
           </div>
         </div>
       </main>
@@ -1087,9 +1271,10 @@
       </div>
       <div class="modal-foot">
         <span class="font-mono" id="jsonModalMeta" style="font-size:11.5px;color:var(--sb-text-muted);"></span>
-        <div style="display:flex;gap:8px;">
-          <button class="btn" onclick="copyMergedJson()">Copy JSON</button>
-          <button class="btn btn-primary" onclick="downloadMergedJson()">Tải ALL_ORDERS_MERGED.json</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-amber hidden" id="btnModalDedupe" onclick="dedupeFromModal()">Lọc trùng ID tự động</button>
+          <button class="btn" onclick="copyMergedJson(true)">Copy JSON</button>
+          <button class="btn btn-primary" onclick="downloadMergedJson(true)">Tải ALL_ORDERS_MERGED.json</button>
         </div>
       </div>
     </div>
@@ -1110,34 +1295,231 @@
     </div>
   </div>
 
-  <!-- PKGS CONFIG / IMPORT MODAL -->
+  <!-- PKGS DYNAMIC KV & CONFIG MODAL -->
   <div class="modal-backdrop hidden" id="pkgsModalBackdrop" onclick="if(event.target===this) closePkgsModal()">
-    <div class="modal" style="width:820px;">
+    <div class="modal" style="width:960px;">
       <div class="modal-head">
-        <span>Bảng gói chuẩn (PKGS) &amp; Import JSON từ Tab Bán hàng</span>
+        <span>Quản lý Gói Động (KV Sync &amp; Bảng PKGS)</span>
         <button class="btn btn-sm" onclick="closePkgsModal()">✕</button>
       </div>
       <div class="modal-body">
-        <div style="overflow:auto;border:1px solid var(--sb-border);border-radius:6px;">
+        <!-- KV Sync Panel -->
+        <div class="kv-sync-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <div style="font-weight:700;font-size:12px;color:var(--sb-emerald-text);display:flex;align-items:center;gap:6px;">
+              <span>Đồng bộ trực tiếp từ KV (không cần sửa code khi đổi gói)</span>
+              <span class="pill pill-gray font-mono" id="pkgsModalSyncStatus">Chưa đồng bộ</span>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;cursor:pointer;color:var(--sb-text-2);">
+              <input type="checkbox" id="pkgsAutoSyncChk" onchange="toggleAutoSyncPkgs(this.checked)" style="accent-color:var(--sb-emerald);" />
+              <span>Tự đồng bộ khi mở trang</span>
+            </label>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <input id="pkgsApiUrlInput" class="ctrl font-mono" style="flex:1;min-width:240px;" placeholder="https://vpntrinhhg3.pages.dev/api/packages" />
+            <button class="btn btn-primary" id="btnSyncPkgsNow" onclick="syncPkgsFromKv(false)">↻ Đồng bộ KV ngay</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--sb-text-muted);">
+            <span>Nguồn nhanh:</span>
+            <button class="btn btn-xs" onclick="setPkgsApiPreset('https://vpntrinhhg3.pages.dev/api/packages')">vpntrinhhg3.pages.dev/api/packages</button>
+            <button class="btn btn-xs" onclick="setPkgsApiPreset('https://vpntrinhhg3worker.lucastanora.workers.dev/api/packages')">Worker trực tiếp</button>
+            <span id="pkgsLastSyncMeta" class="font-mono" style="margin-left:auto;"></span>
+          </div>
+        </div>
+
+        <!-- Inline Add / Edit Package Form -->
+        <div style="border:1px solid var(--sb-border);border-radius:8px;padding:10px;background:var(--sb-surface-2);">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <strong style="font-size:12px;" id="pkgFormTitle">Thêm / Sửa nhanh 1 gói (tự lưu localStorage)</strong>
+            <div style="display:flex;align-items:center;gap:10px;font-size:11.5px;">
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                <input type="checkbox" id="pkgFormOld" style="accent-color:var(--sb-amber);" />
+                <span>Giá cũ (Lịch sử)</span>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                <input type="checkbox" id="pkgFormHidden" style="accent-color:var(--sb-blue);" />
+                <span>Ẩn trên web</span>
+              </label>
+            </div>
+          </div>
+          <div class="pkg-form-grid">
+            <div>
+              <span class="mini-label">pkgId *</span>
+              <input id="pkgFormId" class="ctrl font-mono" placeholder="vd: c4" />
+            </div>
+            <div>
+              <span class="mini-label">Tên gói *</span>
+              <input id="pkgFormName" class="ctrl" placeholder="vd: Combo 3 tháng" />
+            </div>
+            <div>
+              <span class="mini-label">Dung lượng</span>
+              <input id="pkgFormData" class="ctrl font-mono" placeholder="vd: 1000GB/Tháng" />
+            </div>
+            <div>
+              <span class="mini-label">VND *</span>
+              <input id="pkgFormVnd" type="number" class="ctrl font-mono" placeholder="210000" />
+            </div>
+            <div>
+              <span class="mini-label">CNY</span>
+              <input id="pkgFormCny" type="number" step="0.01" class="ctrl font-mono" placeholder="52.5" />
+            </div>
+            <div>
+              <span class="mini-label">Tháng (0=VV)</span>
+              <input id="pkgFormM" type="number" class="ctrl font-mono" placeholder="3" />
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px;">
+            <button class="btn btn-sm hidden" id="btnCancelPkgEdit" onclick="resetPkgForm()">Hủy sửa</button>
+            <button class="btn btn-sm btn-primary" onclick="savePkgFromForm()">+ Lưu gói vào bảng PKGS</button>
+          </div>
+        </div>
+
+        <!-- PKGS Table -->
+        <div style="overflow:auto;max-height:280px;border:1px solid var(--sb-border);border-radius:6px;">
           <table class="sb-table" style="width:100%;">
             <thead>
               <tr>
-                <th>pkgId</th><th>Tên gói</th><th>Dung lượng</th><th>VND</th><th>CNY</th><th>Chu kỳ (tháng)</th><th>Chuỗi cột pkg chuẩn</th>
+                <th>pkgId</th><th>Tên gói</th><th>Dung lượng</th><th>VND</th><th>CNY</th><th>Chu kỳ</th><th>Trạng thái</th><th>Chuỗi cột pkg chuẩn</th><th>Thao tác</th>
               </tr>
             </thead>
             <tbody id="pkgsTableBody"></tbody>
           </table>
         </div>
-        <div>
-          <label style="display:block;font-size:12px;font-weight:600;margin-bottom:5px;">Import thêm / ghi đè từ JSON <code class="font-mono">ALL_PACKAGES</code> (Tab Bán hàng):</label>
-          <textarea id="pkgsImportInput" class="json-input" style="height:90px;" placeholder='[{"id":"x1","name":"Gói mới","data":"200GB","vnd":90000,"cny":23,"m":1}]'></textarea>
+
+        <!-- Collapsible JSON Import/Export -->
+        <details style="border:1px solid var(--sb-border);border-radius:8px;padding:8px 10px;background:var(--sb-surface-2);">
+          <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--sb-text-2);">
+            Import / Export JSON thủ công (dán response <code class="font-mono">/api/packages</code> hoặc mảng <code class="font-mono">ALL_PACKAGES</code>)
+          </summary>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+            <textarea id="pkgsImportInput" class="json-input" style="height:82px;" placeholder='Dán [{"id":"x1","name":"Gói mới","data":"200GB","vnd":90000,"cny":23,"time":1}] hoặc nguyên object {"ok":true,"packages":[...]}'></textarea>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+              <button class="btn btn-sm" onclick="copyCurrentPkgsJson()">Copy JSON PKGS hiện tại</button>
+              <button class="btn btn-sm" onclick="applyPkgsImport('merge')">Gộp thêm từ JSON</button>
+              <button class="btn btn-sm btn-primary" onclick="applyPkgsImport('sync')">Thay thế gói đang bán (giữ Giá cũ)</button>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="modal-foot">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn" onclick="resetDefaultPkgs()">Khôi phục mặc định</button>
+          <button class="btn btn-blue hidden" id="btnRedetectB" onclick="redetectFileBPackages()">Quét lại gói cho đơn File B</button>
+        </div>
+        <button class="btn btn-primary" onclick="closePkgsModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD NEW ORDER MODAL -->
+  <div class="modal-backdrop hidden" id="addOrderModalBackdrop" onclick="if(event.target===this) closeAddOrderModal()">
+    <div class="modal" style="width:760px;">
+      <div class="modal-head">
+        <span>+ Thêm đơn hàng mới (tự chuẩn hóa 36 cột ALL_ORDERS)</span>
+        <button class="btn btn-sm" onclick="closeAddOrderModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <div class="field-group-title">1. Định danh, Gói cước &amp; Tài chính</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <span class="mini-label">Mã đơn (id) *</span>
+              <div style="display:flex;gap:6px;">
+                <input id="addOrdId" class="ctrl font-mono" placeholder="DH..." />
+                <button type="button" class="btn btn-sm" onclick="regenAddOrderId()" title="Sinh mã đơn 12 ký tự ngẫu nhiên">↻ Tạo ID</button>
+              </div>
+            </div>
+            <div>
+              <span class="mini-label">Trạng thái</span>
+              <select id="addOrdStatus" class="ctrl" onchange="onAddOrderPkgOrQtyChange()">
+                <option value="success" selected>success</option>
+                <option value="pending">pending</option>
+                <option value="failed">failed</option>
+              </select>
+            </div>
+            <div>
+              <span class="mini-label">Email / Định danh khách</span>
+              <input id="addOrdEmail" class="ctrl" placeholder="khach@example.com" />
+            </div>
+            <div>
+              <span class="mini-label">Phương thức thanh toán</span>
+              <select id="addOrdMethod" class="ctrl" onchange="onAddOrderPkgOrQtyChange()">
+                <option value="Ngân hàng VN">Ngân hàng VN</option>
+                <option value="Alipay">Alipay</option>
+                <option value="Weixin">Weixin / WeChat</option>
+                <option value="Manual">Manual</option>
+              </select>
+            </div>
+            <div>
+              <span class="mini-label">Gói cước (PKGS)</span>
+              <select id="addOrdPkgId" class="ctrl" onchange="onAddOrderPkgOrQtyChange()"></select>
+            </div>
+            <div>
+              <span class="mini-label">Số lượng (qty)</span>
+              <input id="addOrdQty" type="number" min="1" value="1" class="ctrl font-mono" oninput="onAddOrderPkgOrQtyChange()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-group-title" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>2. Ngày tạo (DD/MM/YYYY) &amp; Hạn dùng</span>
+            <span id="addOrdTsPreview" class="pill pill-blue font-mono">ts: —</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1.2fr 1fr 0.8fr;gap:10px;">
+            <div>
+              <span class="mini-label">Ngày tạo (DD/MM/YYYY hoặc DD/MM/YYYY HH:mm) *</span>
+              <input id="addOrdDate" class="ctrl font-mono" placeholder="18/12/2026" oninput="onAddOrderDateChange()" onchange="onAddOrderDateChange()" />
+            </div>
+            <div>
+              <span class="mini-label">Hạn dùng (expDate)</span>
+              <input id="addOrdExpDate" class="ctrl font-mono" placeholder="Tự tính hoặc Vĩnh viễn" />
+            </div>
+            <div>
+              <span class="mini-label">Số ngày (days)</span>
+              <input id="addOrdDays" type="number" min="0" class="ctrl font-mono" placeholder="NULL" oninput="onAddOrderDaysChange()" />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div>
+              <span class="mini-label">Tổng tiền VND (totalVnd)</span>
+              <input id="addOrdVnd" type="number" min="0" class="ctrl font-mono" placeholder="0" />
+            </div>
+            <div>
+              <span class="mini-label">Tổng tiền CNY (totalCny)</span>
+              <input id="addOrdCny" type="number" step="0.01" min="0" class="ctrl font-mono" placeholder="NULL" />
+            </div>
+            <div>
+              <span class="mini-label">Ngày tặng thêm (bonusDays)</span>
+              <input id="addOrdBonusDays" type="number" min="0" value="0" class="ctrl font-mono" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-group-title">3. Link Sub &amp; Ghi chú (tùy chọn)</div>
+          <div style="display:grid;grid-template-columns:1.6fr 0.7fr 0.7fr;gap:10px;">
+            <div>
+              <span class="mini-label">Link Sub (info1)</span>
+              <input id="addOrdInfo1" class="ctrl font-mono" placeholder="https://..." />
+            </div>
+            <div>
+              <span class="mini-label">Nickname</span>
+              <input id="addOrdNickname" class="ctrl" placeholder="NULL" />
+            </div>
+            <div>
+              <span class="mini-label">Zalo</span>
+              <input id="addOrdZalo" class="ctrl font-mono" placeholder="NULL" />
+            </div>
+          </div>
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn" onclick="resetDefaultPkgs()">Khôi phục 11 gói mặc định</button>
-        <div style="display:flex;gap:8px;">
-          <button class="btn" onclick="closePkgsModal()">Đóng</button>
-          <button class="btn btn-primary" onclick="applyPkgsImport()">Áp dụng JSON gói</button>
+        <span style="font-size:11.5px;color:var(--sb-text-muted);">Đơn mới được gắn chuẩn 36 cột, tự đồng bộ <code class="font-mono">createdTs</code> theo <code class="font-mono">DD/MM/YYYY</code></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="closeAddOrderModal()">Hủy</button>
+          <button class="btn btn-blue" onclick="submitAddOrder(true)">Lưu &amp; Thêm tiếp</button>
+          <button class="btn btn-primary" onclick="submitAddOrder(false)">+ Thêm đơn</button>
         </div>
       </div>
     </div>
@@ -1210,24 +1592,24 @@
 
       const WORKFLOW_KEYS = ["subLinkDecision", "targetLink", "renewOf", "fulfillResult", "fallbackNew"];
 
+      const DEFAULT_PKGS_URL = "https://vpntrinhhg3.pages.dev/api/packages";
+      const FALLBACK_PKGS_URL = "https://vpntrinhhg3worker.lucastanora.workers.dev/api/packages";
+
+      // Fallback đồng bộ theo ALL_PACKAGES trên KV + 3 gói giá cũ lịch sử
       const DEFAULT_PKGS = {
-        t1: { id: "t1", n: "Gói 1 tháng", d: "100GB", vnd: 60000, cny: 15.5, m: 1 },
-        t2: { id: "t2", n: "Gói 1 tháng", d: "500GB", vnd: 70000, cny: 18, m: 1 },
         c1: { id: "c1", n: "Gói 1 tháng", d: "1000GB", vnd: 80000, cny: 20.5, m: 1 },
-        c2: { id: "c2", n: "Gói Cao Cấp", d: "3000GB", vnd: 200000, cny: 50, m: 1 },
-        c3: { id: "c3", n: "Gói 1 Năm", d: "300GB/tháng", vnd: 799000, cny: 199, m: 12 },
-        d1: { id: "d1", n: "Không Giới Hạn", d: "200GB", vnd: 200000, cny: 52, m: 0 },
-        d2: { id: "d2", n: "Không Giới Hạn", d: "1000GB", vnd: 399000, cny: 102, m: 0 },
-        d3: { id: "d3", n: "Không Giới Hạn", d: "5000GB", vnd: 999000, cny: 256, m: 0 },
+        pkg_mxcymq0s: { id: "pkg_mxcymq0s", n: "Gói VIP Tiêu Chuẩn", d: "1000GB", vnd: 100000, cny: 25, m: 1 },
+        c2: { id: "c2", n: "Gói VIP Cao Cấp", d: "3000GB", vnd: 200000, cny: 50, m: 1 },
+        c4: { id: "c4", n: "Combo 3 tháng", d: "1000GB/Tháng", vnd: 210000, cny: 52.5, m: 3 },
+        c3: { id: "c3", n: "Gói 1 Năm", d: "1500GB/tháng", vnd: 960000, cny: 240, m: 12 },
+        t2: { id: "t2", n: "Gói 1 tháng", d: "500GB", vnd: 70000, cny: 18, m: 1, hidden: true },
+        t1: { id: "t1", n: "Gói 1 tháng", d: "100GB", vnd: 60000, cny: 15.5, m: 1, hidden: true },
+        d1: { id: "d1", n: "Không Giới Hạn", d: "200GB", vnd: 200000, cny: 50, m: 0, hidden: true },
+        d2: { id: "d2", n: "Không Giới Hạn", d: "1000GB", vnd: 349000, cny: 100, m: 0, hidden: true },
+        d3: { id: "d3", n: "Không Giới Hạn", d: "5000GB", vnd: 999000, cny: 250, m: 0, hidden: true },
         o1: { id: "o1", n: "Gói 1 tháng", d: "100GB", vnd: 50000, cny: 12.5, m: 1, old: true },
         o2: { id: "o2", n: "Gói 1 tháng", d: "500GB", vnd: 60000, cny: 15, m: 1, old: true },
         o3: { id: "o3", n: "Gói 1 tháng", d: "1000GB", vnd: 70000, cny: 17.5, m: 1, old: true }
-      };
-
-      const MONTHLY_PAIR = {
-        "100GB": ["t1", "o1"],
-        "500GB": ["t2", "o2"],
-        "1000GB": ["c1", "o3"]
       };
 
       const pad = (n) => String(n).padStart(2, "0");
@@ -1240,6 +1622,76 @@
 
       function normId(v) {
         return String(v || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      }
+
+      function normalizePkgEntry(p) {
+        if (!p || typeof p !== "object") return null;
+        const id = String(p.id || "").trim();
+        if (!id || id === "custom" || p.isCustom) return null;
+        let m = 1;
+        if (p.m !== undefined && p.m !== null && p.m !== "") {
+          m = Number(p.m);
+        } else if (String(p.time || "").toLowerCase() === "lifetime") {
+          m = 0;
+        } else if (p.time !== undefined && p.time !== null && p.time !== "") {
+          m = Number(p.time);
+        }
+        if (!isFinite(m) || m < 0) m = 1;
+        return {
+          id,
+          n: String(p.n ?? p.name ?? id).trim(),
+          d: String(p.d ?? p.data ?? "").trim(),
+          vnd: Math.max(0, Math.round(Number(p.vnd) || 0)),
+          cny: Math.max(0, Math.round((Number(p.cny) || 0) * 100) / 100),
+          m: Math.round(m),
+          old: Boolean(p.old),
+          hidden: Boolean(p.hidden),
+          manual: Boolean(p.manual)
+        };
+      }
+
+      function extractPackagesPayload(parsed) {
+        if (Array.isArray(parsed)) return parsed;
+        if (parsed && typeof parsed === "object") {
+          if (Array.isArray(parsed.packages)) return parsed.packages;
+          if (Array.isArray(parsed.data)) return parsed.data;
+          if (parsed.id) return [parsed];
+          return Object.entries(parsed).map(([k, v]) => (v && typeof v === "object" ? { id: v.id || k, ...v } : null)).filter(Boolean);
+        }
+        return [];
+      }
+
+      function mergeSyncedPkgs(currentPkgs, incomingList, mode = "sync") {
+        const cur = currentPkgs || DEFAULT_PKGS;
+        const normalized = extractPackagesPayload(incomingList).map(normalizePkgEntry).filter(Boolean);
+        if (mode === "merge") {
+          const next = { ...cur };
+          for (const np of normalized) {
+            next[np.id] = np;
+          }
+          return next;
+        }
+        // mode === "sync": cập nhật toàn bộ gói active/hidden từ KV, giữ nguyên gói giá cũ lịch sử & gói manual không đụng ID
+        const next = {};
+        const incomingIds = new Set(normalized.map((x) => x.id));
+        for (const np of normalized) {
+          next[np.id] = np;
+        }
+        for (const [id, p] of Object.entries(cur)) {
+          if (!p) continue;
+          if (!incomingIds.has(id) && (p.old || p.manual)) {
+            const keep = normalizePkgEntry(p);
+            if (keep) next[id] = keep;
+          }
+        }
+        return next;
+      }
+
+      function isOldPkg(order, pkgsMap) {
+        if (!order) return false;
+        const pkMap = pkgsMap || DEFAULT_PKGS;
+        if (order.pkgId && pkMap[order.pkgId] && pkMap[order.pkgId].old) return true;
+        return /\[Giá cũ\]|\(giá cũ\)/i.test(String(order.pkg || ""));
       }
 
       function pkgStr(pk) {
@@ -1347,7 +1799,7 @@
           return { ts: 0, date: s, dateCreated: s, valid: false };
         }
 
-        m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+        m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})(?:[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
         if (m) {
           let y = parseInt(m[3], 10);
           if (y < 100) y += 2000;
@@ -1382,6 +1834,125 @@
         return { ts: 0, date: s, dateCreated: s, valid: false };
       }
 
+      function syncOrderCreatedDate(order, rawDateStr, fallbackTs) {
+        const fb = fallbackTs !== undefined ? fallbackTs : (order && order.createdTs);
+        const dt = parseVnDateTime(rawDateStr, fb);
+        if (!dt.valid || !dt.ts) {
+          return { ok: false, error: "Ngày tạo không hợp lệ (dùng DD/MM/YYYY hoặc DD/MM/YYYY HH:mm)" };
+        }
+        if (order) {
+          order.createdTs = dt.ts;
+          order.date = dt.date;
+          order.dateCreated = dt.dateCreated;
+          if (order.created_at) {
+            order.created_at = new Date(dt.ts).toISOString();
+          }
+        }
+        return { ok: true, ts: dt.ts, date: dt.date, dmy: formatDmy(dt.ts) };
+      }
+
+      function generateOrderId(existingIdsSet) {
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        for (let attempt = 0; attempt < 30; attempt++) {
+          let code = "DH";
+          for (let i = 0; i < 10; i++) {
+            code += chars[Math.floor(Math.random() * chars.length)];
+          }
+          if (!existingIdsSet || !existingIdsSet.has(code)) return code;
+        }
+        return "DH" + String(Date.now()).slice(-10);
+      }
+
+      function createNewOrderRecord(input, pkgsMap) {
+        const src = input && typeof input === "object" ? input : {};
+        const pkMap = pkgsMap || DEFAULT_PKGS;
+        const id = normId(src.id);
+        if (!id) return { ok: false, error: "Thiếu mã đơn (id)" };
+
+        const dt = parseVnDateTime(src.date !== undefined && src.date !== "" ? src.date : Date.now(), src.createdTs);
+        if (!dt.valid || !dt.ts) {
+          return { ok: false, error: "Ngày tạo không hợp lệ (dùng DD/MM/YYYY hoặc DD/MM/YYYY HH:mm)" };
+        }
+
+        const status = normStatus(src.status || "success");
+        const method = strOrNull(src.method) || "Ngân hàng VN";
+        const pkgId = strOrNull(src.pkgId);
+        const pk = pkgId && pkMap[pkgId] ? pkMap[pkgId] : null;
+        const qty = pk && pk.m === 0 ? 1 : Math.max(1, parseIntOrNull(src.qty) || 1);
+        const bonusDays = Math.max(0, parseInt(src.bonusDays, 10) || 0);
+
+        let days = parseIntOrNull(src.days);
+        if (pk) {
+          days = pk.m === 0 ? null : (days !== null ? days : unitDaysOf(pk) * qty);
+        }
+
+        let totalVnd = parseIntOrNull(src.totalVnd);
+        if (totalVnd === null) {
+          if (status === "failed") totalVnd = 0;
+          else if (pk) totalVnd = Math.round(pk.vnd * qty);
+        }
+
+        let totalCny = parseFloat2OrNull(src.totalCny);
+        if (totalCny === null && isCnyMethod(method) && pk && Number(pk.cny) > 0) {
+          totalCny = Math.round(Number(pk.cny) * qty * 100) / 100;
+        }
+
+        let expDate = strOrNull(src.expDate) || "";
+        if (expDate) {
+          const chk = validateDmy(expDate);
+          if (!chk.valid) {
+            return { ok: false, error: chk.reason || "Hạn dùng (expDate) không hợp lệ" };
+          }
+          expDate = chk.normalized;
+        } else if (pk && pk.m === 0) {
+          expDate = "Vĩnh viễn";
+        } else if (days && days > 0) {
+          expDate = addDaysToDmy(formatDmy(dt.ts), days + bonusDays);
+        }
+
+        const rawInfo1 = strOrNull(src.info1);
+        const order = project36Cols({
+          id,
+          email: String(src.email || "").trim(),
+          nickname: strOrNull(src.nickname),
+          zalo: strOrNull(src.zalo),
+          method,
+          pkgId,
+          qty,
+          pkg: strOrNull(src.pkg) || (pk ? pkgStr(pk) : ""),
+          totalVnd,
+          totalCny,
+          days,
+          expDate,
+          status,
+          createdTs: dt.ts,
+          date: dt.date,
+          dateCreated: dt.dateCreated,
+          expFinal: src.expFinal === undefined ? true : Boolean(src.expFinal),
+          fulfilledAt: status === "success" ? dt.ts : null,
+          paidAt: status === "success" ? dt.ts : null,
+          reason: strOrNull(src.reason),
+          needSupport: Boolean(src.needSupport),
+          info1: rawInfo1,
+          info2: strOrNull(src.info2),
+          info3: strOrNull(src.info3),
+          lockInfo: null,
+          orderType: strOrNull(src.orderType) || "new",
+          sourceWeb: strOrNull(src.sourceWeb),
+          workerUrl: strOrNull(src.workerUrl),
+          isUpgrade: false,
+          upgradeStatus: null,
+          upgradedAt: 0,
+          pendingUpgrade: null,
+          lastMailTrack: null,
+          created_at: new Date(dt.ts).toISOString(),
+          updated_at: null,
+          bonusDays
+        });
+
+        return { ok: true, order };
+      }
+
       function addDaysToDmy(dmyStr, numDays) {
         const v = validateDmy(dmyStr);
         if (!v.valid || !v.ts0) return "";
@@ -1391,11 +1962,11 @@
       function parsePkgTextMeta(str) {
         const s = String(str || "").trim();
         const dataMatch = s.match(/\(([^)·]*(?:GB|TB)[^)·]*)\)/i);
-        const priceMatch = s.match(/(?:-|·)\s*([\d.,]+)\s*(?:đ|VND)/i);
-        const namePart = s.split(/\s+-\s+|\s*\(/)[0].replace(/^\[Giá cũ\]\s*/i, "").trim();
+        const priceMatch = s.match(/(?:-|·|–)\s*([\d.,]+)\s*(?:đ|VND)/i);
+        const namePart = s.split(/\s+[-–]\s+|\s*\(/)[0].replace(/^\[Giá cũ\]\s*/i, "").trim();
         const unitVnd = priceMatch ? parseInt(priceMatch[1].replace(/[.,]/g, ""), 10) : 0;
         const dataNorm = dataMatch ? dataMatch[1].trim().toUpperCase().replace(/\s+/g, "") : "";
-        return { namePart, unitVnd, dataNorm, isOldLabel: /^\[Giá cũ\]/i.test(s) };
+        return { namePart, unitVnd, dataNorm, isOldLabel: /^\[Giá cũ\]|\(giá cũ\)/i.test(s) };
       }
 
       function normalizeDataToken(v) {
@@ -1426,19 +1997,9 @@
 
       function normStatus(s) {
         const raw = String(s || "").trim().toLowerCase();
-        if (raw === "paid") return "success";
-        if (raw === "rejected") return "failed";
+        if (raw === "paid" || raw === "completed" || raw === "done") return "success";
+        if (raw === "rejected" || raw === "cancelled" || raw === "canceled" || raw === "expired") return "failed";
         return raw || "pending";
-      }
-
-      function findPkgByPair(pkgsMap, dataNorm, unitVnd) {
-        const keys = Object.keys(pkgsMap || {});
-        if (!dataNorm || !unitVnd) return null;
-        const exact = keys.find((k) => {
-          const p = pkgsMap[k];
-          return p && !p.isCustom && normalizeDataToken(p.d) === dataNorm && Number(p.vnd) === unitVnd;
-        });
-        return exact || null;
       }
 
       function detectPackage(raw, pkgsMap, createdTs) {
@@ -1451,8 +2012,14 @@
         const rawVnd = parseIntOrNull(raw.totalVnd);
         const rawCny = parseFloat2OrNull(raw.totalCny);
         const rawQty = parseIntOrNull(raw.qty);
+        const origVnd = parseIntOrNull(raw.originalVnd);
+        const discountVnd = parseIntOrNull(raw.discountVnd) || 0;
+        const hasDiscount = discountVnd > 0 || (origVnd !== null && origVnd > 0 && rawVnd !== null && rawVnd < origVnd);
+        const compareVnd = hasDiscount && origVnd ? origVnd : rawVnd;
         const meta = parsePkgTextMeta(raw.pkg);
         const pkgDataNorm = normalizeDataToken(raw.pkgData);
+        const targetName = String(raw.pkgName || meta.namePart || "").trim().toLowerCase();
+        const candidates = Object.values(pkMap).filter((p) => p && !p.isCustom && p.id !== "custom");
 
         if (pkgDataNorm && meta.dataNorm && pkgDataNorm !== meta.dataNorm) {
           warnings.push({
@@ -1461,65 +2028,70 @@
             msg: `Lệch dung lượng: pkgData=${pkgDataNorm} nhưng pkg ghi ${meta.dataNorm}`
           });
         }
-        if (rawVnd && rawVnd > 0 && meta.unitVnd > 0 && status !== "failed") {
-          const approxQty = rawQty && rawQty > 0 ? rawQty : (rawVnd >= meta.unitVnd ? Math.round(rawVnd / meta.unitVnd) : 1);
-          if (rawVnd !== meta.unitVnd && rawVnd % meta.unitVnd !== 0 && (!rawQty || rawVnd !== meta.unitVnd * approxQty)) {
-            warnings.push({
-              code: "pkg_conflict",
-              level: "red",
-              msg: `Lệch tiền: pkg ghi ${fmtVnd(meta.unitVnd)}đ nhưng totalVnd=${fmtVnd(rawVnd)}đ`
-            });
+        if (compareVnd && compareVnd > 0 && meta.unitVnd > 0 && status !== "failed") {
+          const approxQty = rawQty && rawQty > 0 ? rawQty : (compareVnd >= meta.unitVnd ? Math.round(compareVnd / meta.unitVnd) : 1);
+          if (compareVnd !== meta.unitVnd && compareVnd % meta.unitVnd !== 0 && (!rawQty || compareVnd !== meta.unitVnd * approxQty)) {
+            if (!hasDiscount) {
+              warnings.push({
+                code: "pkg_conflict",
+                level: "red",
+                msg: `Lệch tiền: pkg ghi ${fmtVnd(meta.unitVnd)}đ nhưng totalVnd=${fmtVnd(rawVnd)}đ`
+              });
+            }
           }
+        }
+        if (hasDiscount) {
+          warnings.push({
+            code: "has_discount",
+            level: "amber",
+            msg: `Đơn có giảm giá${raw.couponCode ? ` (${raw.couponCode})` : ""}: ${fmtVnd(rawVnd)}đ${origVnd ? ` / gốc ${fmtVnd(origVnd)}đ` : ""}`
+          });
         }
 
         let pkgId = null;
 
-        if (raw.pkgId && pkMap[raw.pkgId]) {
+        // 1. Khớp trực tiếp pkgId nếu tồn tại trong PKGS động
+        if (raw.pkgId && pkMap[raw.pkgId] && !pkMap[raw.pkgId].isCustom) {
           pkgId = raw.pkgId;
         }
 
-        if (!pkgId && rawVnd && rawVnd > 0) {
-          const dataCandidates = [pkgDataNorm, meta.dataNorm].filter(Boolean);
-          for (const dTok of dataCandidates) {
-            const byExactVnd = findPkgByPair(pkMap, dTok, rawVnd);
-            if (byExactVnd) {
-              pkgId = byExactVnd;
-              break;
-            }
-          }
-          if (!pkgId) {
-            for (const dTok of dataCandidates) {
-              const pairIds = MONTHLY_PAIR[dTok] || Object.keys(pkMap).filter((k) => normalizeDataToken(pkMap[k].d) === dTok && Number(pkMap[k].vnd) > 0);
-              for (const k of pairIds) {
-                const u = Number(pkMap[k].vnd);
-                if (u > 0 && rawVnd % u === 0 && rawVnd / u <= 36) {
-                  if (!pkMap[k].old || meta.unitVnd === u || meta.isOldLabel) {
-                    pkgId = k;
-                    break;
-                  }
-                }
-              }
-              if (pkgId) break;
-            }
-          }
-        }
-
-        if (!pkgId && meta.dataNorm && meta.unitVnd > 0) {
-          pkgId = findPkgByPair(pkMap, meta.dataNorm, meta.unitVnd);
-        }
-        if (!pkgId && pkgDataNorm && meta.unitVnd > 0) {
-          pkgId = findPkgByPair(pkMap, pkgDataNorm, meta.unitVnd);
-        }
+        // 2. Khớp theo dữ liệu (GB) + đơn giá / tổng tiền bằng điểm xếp hạng động
         if (!pkgId) {
-          const targetData = meta.dataNorm || pkgDataNorm;
-          const targetName = String(raw.pkgName || meta.namePart || "").trim().toLowerCase();
-          pkgId = Object.keys(pkMap).find((k) => {
-            const p = pkMap[k];
-            return p && !p.old && !p.isCustom && normalizeDataToken(p.d) === targetData && (!targetName || p.n.toLowerCase() === targetName);
-          }) || null;
-        }
-        if (!pkgId && meta.unitVnd > 0) {
-          pkgId = Object.keys(pkMap).find((k) => pkMap[k] && !pkMap[k].old && Number(pkMap[k].vnd) === meta.unitVnd) || null;
+          const dataCandidates = [pkgDataNorm, meta.dataNorm].filter(Boolean);
+          const scored = [];
+          for (const p of candidates) {
+            const pData = normalizeDataToken(p.d);
+            const pVnd = Number(p.vnd) || 0;
+            const pName = String(p.n || "").trim().toLowerCase();
+            const pUnitDays = unitDaysOf(p);
+            let score = 0;
+
+            const dataMatch = dataCandidates.length > 0 && dataCandidates.includes(pData);
+            const exactUnitVnd = meta.unitVnd > 0 && pVnd === meta.unitVnd;
+            const exactTotalVnd = compareVnd && compareVnd > 0 && pVnd === compareVnd;
+            const multTotalVnd = compareVnd && compareVnd > 0 && pVnd > 0 && compareVnd % pVnd === 0 && (compareVnd / pVnd) <= 36;
+            const nameMatch = targetName && pName && (pName === targetName || pName.includes(targetName) || targetName.includes(pName));
+
+            if (dataMatch) score += 40;
+            if (exactUnitVnd) score += 35;
+            if (exactTotalVnd) score += 32;
+            else if (multTotalVnd) score += 20;
+            if (nameMatch) score += 18;
+            if (Boolean(p.old) === meta.isOldLabel) score += 12;
+            if (p.m === 0 && isLifetime(raw.expDate)) score += 15;
+            if (pUnitDays > 0 && rawDays && rawDays > 0) {
+              const qtyGuess = compareVnd && pVnd > 0 ? Math.max(1, Math.round(compareVnd / pVnd)) : (rawQty || 1);
+              if (Math.abs((rawDays - bonusDays) - pUnitDays * qtyGuess) <= 5) score += 14;
+            }
+            if (!p.old && !meta.isOldLabel) score += 3;
+
+            const hasAnchor = dataMatch || exactUnitVnd || exactTotalVnd || (multTotalVnd && dataMatch);
+            if (hasAnchor && score >= 40) {
+              scored.push({ id: p.id, score });
+            }
+          }
+          scored.sort((a, b) => b.score - a.score);
+          if (scored.length > 0) pkgId = scored[0].id;
         }
 
         const pk = pkgId ? pkMap[pkgId] : null;
@@ -1553,7 +2125,7 @@
             if (diff > 0) days = diff;
           }
           if (days === null || days <= 0) {
-            const estQty = (rawVnd && rawVnd > 0 && pk.vnd > 0) ? Math.max(1, Math.round(rawVnd / pk.vnd)) : (rawQty || 1);
+            const estQty = (compareVnd && compareVnd > 0 && pk.vnd > 0) ? Math.max(1, Math.round(compareVnd / pk.vnd)) : (rawQty || 1);
             days = unitDays * estQty;
           }
         }
@@ -1562,8 +2134,8 @@
         if (!qty) {
           if (pk.m === 0) {
             qty = 1;
-          } else if (rawVnd && rawVnd > 0 && pk.vnd > 0 && rawVnd % pk.vnd === 0) {
-            qty = Math.max(1, Math.round(rawVnd / pk.vnd));
+          } else if (compareVnd && compareVnd > 0 && pk.vnd > 0 && compareVnd % pk.vnd === 0) {
+            qty = Math.max(1, Math.round(compareVnd / pk.vnd));
           } else if (unitDays > 0 && days !== null) {
             const billableDays = Math.max(1, days - bonusDays);
             qty = Math.max(1, Math.round(billableDays / unitDays));
@@ -1589,6 +2161,12 @@
               msg: `Thiếu totalVnd → tự tính ${fmtVnd(totalVnd)}đ (${pk.id} × ${qty})`
             });
           }
+        } else if (totalVnd === 0 && status === "success") {
+          warnings.push({
+            code: "zero_vnd_success",
+            level: "amber",
+            msg: "Đơn success nhưng totalVnd = 0đ"
+          });
         }
 
         let totalCny = null;
@@ -1864,11 +2442,126 @@
         return [];
       }
 
+      function orderQualityScore(o) {
+        if (!o) return 0;
+        let s = o.status === "success" ? 300 : (o.status === "pending" ? 200 : 100);
+        for (const k of ["info1", "info2", "info3"]) {
+          if (isUrl(o[k])) s += 20;
+        }
+        if (o.totalVnd !== null && o.totalVnd !== undefined) s += 15;
+        if (o.pkgId) s += 10;
+        if (o.fulfilledAt || o.paidAt) s += 5;
+        if (o.id && o.id.length >= 12) s += 25;
+        return s;
+      }
+
+      function backfillOrderLinks(targetOrder, donorOrder) {
+        const copiedSlots = [];
+        if (!targetOrder || !donorOrder) return copiedSlots;
+        for (const slot of ["info1", "info2", "info3"]) {
+          const tVal = targetOrder[slot];
+          const dCand = strOrNull(donorOrder[slot]) || (slot === "info1" ? strOrNull(donorOrder.info || donorOrder.link) : null);
+          if ((tVal === null || tVal === "") && dCand && isUrl(dCand)) {
+            targetOrder[slot] = dCand;
+            copiedSlots.push({ slot, url: dCand });
+          }
+        }
+        return copiedSlots;
+      }
+
+      function isTrailingZeroTrunc(shortId, longId) {
+        if (!shortId || !longId || shortId.length < 9 || longId.length <= shortId.length) return false;
+        return longId.startsWith(shortId) && /^0+$/.test(longId.slice(shortId.length));
+      }
+
+      function isSameDayOrCloseTs(ts1, ts2) {
+        const d1 = ts1 ? formatDmy(ts1) : "";
+        const d2 = ts2 ? formatDmy(ts2) : "";
+        const sameDay = Boolean(d1 && d2 && d1 === d2);
+        const closeTs = Boolean(ts1 > 0 && ts2 > 0 && Math.abs(ts1 - ts2) <= 600000);
+        return sameDay || closeTs;
+      }
+
+      function stripDhPrefix(id) {
+        return String(id || "").replace(/^DH/, "");
+      }
+
+      function deduplicateRowList(rows, label) {
+        const byId = new Map();
+        const noIdRows = [];
+        let dupCount = 0;
+
+        for (const r of rows) {
+          const nid = r.order.id;
+          if (!nid) {
+            noIdRows.push(r);
+            continue;
+          }
+          if (!byId.has(nid)) {
+            byId.set(nid, r);
+            continue;
+          }
+          dupCount++;
+          const prev = byId.get(nid);
+          if (orderQualityScore(r.order) > orderQualityScore(prev.order)) {
+            backfillOrderLinks(r.order, prev.order);
+            r.warnings.push({ code: "intra_file_dup", level: "amber", msg: `Trùng nội bộ ${label} (${nid}) — giữ bản chất lượng cao hơn` });
+            byId.set(nid, r);
+          } else {
+            backfillOrderLinks(prev.order, r.order);
+            prev.warnings.push({ code: "intra_file_dup", level: "amber", msg: `Trùng nội bộ ${label} (${nid}) — đã gộp bản trùng` });
+          }
+        }
+
+        // Khử thêm cặp ID cụt số 0 đuôi ngay trong cùng 1 file (cùng email + cùng ngày/giờ)
+        const list = [...byId.values()];
+        const dropped = new Set();
+        const longByPrefix = new Map();
+        for (const r of list) {
+          if (r.order.id.length >= 12) {
+            const p = r.order.id.slice(0, 11);
+            if (!longByPrefix.has(p)) longByPrefix.set(p, []);
+            longByPrefix.get(p).push(r);
+          }
+        }
+        for (const r of list) {
+          const sid = r.order.id;
+          if (sid.length >= 12) continue;
+          const rEmail = String(r.order.email || "").trim().toLowerCase();
+          if (!rEmail) continue;
+          const p11 = sid.slice(0, 11);
+          const cands = (longByPrefix.get(p11) || []).filter((lr) => {
+            if (dropped.has(lr.uid)) return false;
+            const lEmail = String(lr.order.email || "").trim().toLowerCase();
+            return lEmail === rEmail && isTrailingZeroTrunc(sid, lr.order.id) && isSameDayOrCloseTs(r.order.createdTs, lr.order.createdTs);
+          });
+          if (cands.length > 0) {
+            cands.sort((x, y) => Math.abs((x.order.createdTs || 0) - (r.order.createdTs || 0)) - Math.abs((y.order.createdTs || 0) - (r.order.createdTs || 0)));
+            const keeper = cands[0];
+            backfillOrderLinks(keeper.order, r.order);
+            keeper.warnings.push({
+              code: "intra_file_dup",
+              level: "amber",
+              msg: `Đã gộp bản trùng cụt số 0 (${sid} → ${keeper.order.id}) trong ${label}`
+            });
+            dropped.add(r.uid);
+            dupCount++;
+          }
+        }
+
+        const clean = [...list.filter((r) => !dropped.has(r.uid)), ...noIdRows];
+        return { rows: clean, dupCount };
+      }
+
       function evaluateRowWarnings(rowObj, pkgsMap) {
         const o = rowObj.order;
         const pkMap = pkgsMap || DEFAULT_PKGS;
         const warnings = [];
-        const carryCodes = new Set(["pkg_conflict", "auto_vnd", "junk_info", "ambiguous_match", "intra_file_dup", "clamped_exp_date", "failed_zero_vnd", "prefix11_collision"]);
+        const carryCodes = new Set([
+          "pkg_conflict", "auto_vnd", "zero_vnd_success", "has_discount",
+          "junk_info", "ambiguous_match", "intra_file_dup", "clamped_exp_date",
+          "failed_zero_vnd", "prefix11_collision", "possible_dup"
+        ]);
         for (const w of (rowObj.warnings || [])) {
           if (carryCodes.has(w.code)) warnings.push(w);
         }
@@ -1990,7 +2683,8 @@
         let uidSeq = 1;
         const nextUid = () => `row_${uidSeq++}`;
 
-        const rowsA = arrA
+        // Giai đoạn 1: Chuẩn hóa & khử trùng nội bộ File A
+        const rawRowsA = arrA
           .filter((x) => x && typeof x === "object")
           .map((raw) => {
             const norm = normalizeFileAOrder(raw, pkMap);
@@ -2004,60 +2698,106 @@
               matchInfo: null
             };
           });
+        const dedupA = deduplicateRowList(rawRowsA, "File A");
+        const rowsA = dedupA.rows;
 
+        // Giai đoạn 2: Chuẩn hóa & khử trùng nội bộ File B TRƯỚC KHI đối chiếu với A
+        const rawRowsB = arrB
+          .filter((x) => x && typeof x === "object")
+          .map((raw) => {
+            const norm = normalizeFileBOrder(raw, pkMap, opts);
+            return {
+              uid: nextUid(),
+              source: "B",
+              order: norm.order,
+              warnings: norm.warnings,
+              rawA: null,
+              rawB: norm.rawSnapshot,
+              matchInfo: null,
+              collisionInfo: null
+            };
+          });
+        const dedupB = deduplicateRowList(rawRowsB, "File B");
+        const rowsB = dedupB.rows;
+
+        // Xây chỉ mục File A để đối chiếu
         const exactIndexA = new Map();
         const prefix11IndexA = new Map();
+        const shortIndexA = new Map();
+        const noDhIndexA = new Map();
+
         rowsA.forEach((row) => {
           const nid = row.order.id;
           if (!nid) return;
-          if (!exactIndexA.has(nid)) exactIndexA.set(nid, []);
-          exactIndexA.get(nid).push(row);
-          if (nid.length === 12) {
+          exactIndexA.set(nid, row);
+          if (nid.length >= 12) {
             const p11 = nid.slice(0, 11);
             if (!prefix11IndexA.has(p11)) prefix11IndexA.set(p11, []);
             prefix11IndexA.get(p11).push(row);
+          } else if (nid.length >= 9) {
+            const p = nid;
+            if (!shortIndexA.has(p)) shortIndexA.set(p, []);
+            shortIndexA.get(p).push(row);
+          }
+          const noDh = stripDhPrefix(nid);
+          if (noDh) {
+            if (!noDhIndexA.has(noDh)) noDhIndexA.set(noDh, []);
+            noDhIndexA.get(noDh).push(row);
           }
         });
 
         const matchedARows = new Set();
         const matchedPairs = [];
         const linkDiffs = [];
-        const unmatchedBMap = new Map();
-        let intraDupCount = 0;
+        const newRows = [];
+        let crossMatchDupB = 0;
 
-        arrB.forEach((rawB) => {
-          if (!rawB || typeof rawB !== "object") return;
-          const bId = normId(rawB.id);
-          const bEmail = String(rawB.email || "").trim().toLowerCase();
-          const bDt = parseVnDateTime(rawB.date || rawB.dateCreated || rawB.created_at, parseTsOrNull(rawB.createdTs));
-          const bDay = bDt.ts ? formatDmy(bDt.ts) : "";
+        // Giai đoạn 3: Đối chiếu 1-1 File B đã khử trùng với File A
+        for (const rowB of rowsB) {
+          const bId = rowB.order.id;
+          const bEmail = String(rowB.order.email || "").trim().toLowerCase();
+          const bTs = rowB.order.createdTs || 0;
 
           let matchedRowA = null;
           let matchType = "";
           let ambiguous = false;
 
+          // Tầng 1: Khớp chính xác 100% ID
           if (bId && exactIndexA.has(bId)) {
-            const cands = exactIndexA.get(bId);
-            matchedRowA = cands.find((r) => !matchedARows.has(r.uid)) || cands[0];
+            matchedRowA = exactIndexA.get(bId);
             matchType = "exact";
           }
 
-          if (!matchedRowA && bId.length === 11 && prefix11IndexA.has(bId)) {
-            const cands = prefix11IndexA.get(bId).filter((rowA) => {
-              const aEmail = String(rowA.order.email || "").trim().toLowerCase();
-              if (!bEmail || aEmail !== bEmail) return false;
-              const aTs = rowA.order.createdTs || 0;
-              const aDay = aTs ? formatDmy(aTs) : "";
-              const sameDay = Boolean(bDay && aDay && bDay === aDay);
-              const closeTs = Boolean(bDt.ts && aTs && Math.abs(bDt.ts - aTs) <= 600000);
-              return sameDay || closeTs;
+          // Tầng 1b: Khớp lệch tiền tố DH (cùng email + cùng ngày/giờ)
+          if (!matchedRowA && bId && bEmail) {
+            const noDh = stripDhPrefix(bId);
+            const dhCands = (noDhIndexA.get(noDh) || []).filter((rA) => {
+              const aEmail = String(rA.order.email || "").trim().toLowerCase();
+              return rA.order.id !== bId && aEmail === bEmail && isSameDayOrCloseTs(rA.order.createdTs, bTs);
+            });
+            if (dhCands.length > 0) {
+              matchedRowA = dhCands.find((r) => !matchedARows.has(r.uid)) || dhCands[0];
+              matchType = "smart_dh";
+              ambiguous = dhCands.length > 1;
+            }
+          }
+
+          // Tầng 2: Khớp bù số 0 đuôi (B cụt số 0 → A đủ 12+ ký tự)
+          if (!matchedRowA && bId.length >= 9 && bId.length < 12 && bEmail) {
+            const p11 = bId.slice(0, 11);
+            const pool = bId.length === 11
+              ? (prefix11IndexA.get(p11) || [])
+              : rowsA.filter((rA) => isTrailingZeroTrunc(bId, rA.order.id));
+            const cands = pool.filter((rA) => {
+              const aEmail = String(rA.order.email || "").trim().toLowerCase();
+              return aEmail === bEmail && isTrailingZeroTrunc(bId, rA.order.id) && isSameDayOrCloseTs(rA.order.createdTs, bTs);
             });
             if (cands.length > 0) {
               const sorted = [...cands].sort((x, y) => {
                 const xZero = x.order.id === `${bId}0` ? 0 : 1;
                 const yZero = y.order.id === `${bId}0` ? 0 : 1;
                 if (xZero !== yZero) return xZero - yZero;
-                return Math.abs((x.order.createdTs || 0) - bDt.ts) - Math.abs((y.order.createdTs || 0) - bDt.ts);
+                return Math.abs((x.order.createdTs || 0) - bTs) - Math.abs((y.order.createdTs || 0) - bTs);
               });
               matchedRowA = sorted.find((r) => !matchedARows.has(r.uid)) || sorted[0];
               matchType = "smart_zero";
@@ -2065,72 +2805,52 @@
             }
           }
 
-          if (!matchedRowA) {
-            const normB = normalizeFileBOrder(rawB, pkMap, opts);
-            let collisionInfo = null;
-            if (bId.length === 11 && prefix11IndexA.has(bId) && bEmail) {
-              const bHm = bDt.ts ? formatDateTime(bDt.ts).slice(11) : "";
-              const colCands = prefix11IndexA.get(bId).filter((rowA) => {
-                const aEmail = String(rowA.order.email || "").trim().toLowerCase();
-                return aEmail === bEmail;
-              });
-              if (colCands.length > 0) {
-                colCands.sort((x, y) => {
-                  const xZero = x.order.id === `${bId}0` ? 0 : 1;
-                  const yZero = y.order.id === `${bId}0` ? 0 : 1;
-                  if (xZero !== yZero) return xZero - yZero;
-                  const xHm = x.order.createdTs && formatDateTime(x.order.createdTs).slice(11) === bHm ? 0 : 1;
-                  const yHm = y.order.createdTs && formatDateTime(y.order.createdTs).slice(11) === bHm ? 0 : 1;
-                  if (xHm !== yHm) return xHm - yHm;
-                  return Math.abs((x.order.createdTs || 0) - bDt.ts) - Math.abs((y.order.createdTs || 0) - bDt.ts);
-                });
-                const colA = colCands.find((r) => !matchedARows.has(r.uid)) || colCands[0];
-                const aHm = colA.order.createdTs ? formatDateTime(colA.order.createdTs).slice(11) : "";
-                const sameHm = Boolean(bHm && aHm && bHm === aHm);
-                collisionInfo = {
-                  uidA: colA.uid,
-                  idA: colA.order.id,
-                  dateA: colA.order.date || "",
-                  bId,
-                  sameHm
-                };
-                normB.warnings.push({
-                  code: "prefix11_collision",
-                  level: "red",
-                  msg: `Nghi vấn trùng đơn cụt số 0 với ${colA.order.id} ở File A (cùng tiền tố 11 ký tự & email, khác ngày: ${colA.order.date || "—"} vs ${normB.order.date || "—"}${sameHm ? ` · trùng giờ ${bHm}` : ""})`
-                });
+          // Tầng 3: Khớp ngược (A cụt số 0 → B đủ 12 ký tự, cùng email + cùng ngày/giờ)
+          if (!matchedRowA && bId.length >= 12 && bEmail) {
+            const cands = [];
+            for (const [shortId, listA] of shortIndexA.entries()) {
+              if (!isTrailingZeroTrunc(shortId, bId)) continue;
+              for (const rA of listA) {
+                const aEmail = String(rA.order.email || "").trim().toLowerCase();
+                if (aEmail === bEmail && isSameDayOrCloseTs(rA.order.createdTs, bTs)) {
+                  cands.push(rA);
+                }
               }
             }
-            normB.collisionInfo = collisionInfo;
-
-            const key = normB.order.id || `__NOID_${uidSeq}`;
-            if (unmatchedBMap.has(key)) {
-              intraDupCount++;
-              const prev = unmatchedBMap.get(key);
-              const rank = (r) => (r.order.status === "success" ? 3 : r.order.status === "pending" ? 2 : 1);
-              if (rank(normB) > rank(prev)) {
-                normB.warnings.push({ code: "intra_file_dup", level: "amber", msg: `Trùng nội bộ File B (${key}) — đã giữ bản ưu tiên` });
-                unmatchedBMap.set(key, normB);
-              } else {
-                prev.warnings.push({ code: "intra_file_dup", level: "amber", msg: `Trùng nội bộ File B (${key}) — đã bỏ bản trùng` });
-              }
-            } else {
-              unmatchedBMap.set(key, normB);
+            if (cands.length > 0) {
+              cands.sort((x, y) => Math.abs((x.order.createdTs || 0) - bTs) - Math.abs((y.order.createdTs || 0) - bTs));
+              matchedRowA = cands.find((r) => !matchedARows.has(r.uid)) || cands[0];
+              matchType = "smart_zero_reverse";
+              ambiguous = cands.length > 1;
             }
-            return;
           }
 
           if (matchedRowA) {
+            if (matchedARows.has(matchedRowA.uid)) {
+              // Đảm bảo 1-to-1: nếu File A đã khớp trước đó, chỉ bổ sung link còn thiếu rồi bỏ qua bản trùng B
+              crossMatchDupB++;
+              const extraDonor = rowB.rawB || rowB.order;
+              for (const slot of ["info1", "info2", "info3"]) {
+                const aVal = matchedRowA.order[slot];
+                const bCand = strOrNull(extraDonor[slot]) || (slot === "info1" ? strOrNull(extraDonor.info || extraDonor.link) : null);
+                if ((aVal === null || aVal === "") && bCand && isUrl(bCand)) {
+                  linkDiffs.push({ idA: matchedRowA.order.id, idB: rowB.order.id, slot, url: bCand, applied: Boolean(opts.backfillLinks) });
+                  if (opts.backfillLinks) matchedRowA.order[slot] = bCand;
+                }
+              }
+              continue;
+            }
+
             matchedARows.add(matchedRowA.uid);
-            matchedRowA.rawB = rawB;
+            matchedRowA.rawB = rowB.rawB;
             const copiedSlots = [];
+            const donor = rowB.rawB || rowB.order;
 
             for (const slot of ["info1", "info2", "info3"]) {
               const aVal = matchedRowA.order[slot];
-              const bCand = strOrNull(rawB[slot]) || (slot === "info1" ? strOrNull(rawB.info || rawB.link) : null);
-              const aIsEmpty = aVal === null || aVal === "";
-              if (aIsEmpty && bCand && isUrl(bCand)) {
-                linkDiffs.push({ idA: matchedRowA.order.id, idB: rawB.id, slot, url: bCand, applied: Boolean(opts.backfillLinks) });
+              const bCand = strOrNull(donor[slot]) || (slot === "info1" ? strOrNull(donor.info || donor.link) : null);
+              if ((aVal === null || aVal === "") && bCand && isUrl(bCand)) {
+                linkDiffs.push({ idA: matchedRowA.order.id, idB: (rowB.rawB && rowB.rawB.id) || rowB.order.id, slot, url: bCand, applied: Boolean(opts.backfillLinks) });
                 if (opts.backfillLinks) {
                   matchedRowA.order[slot] = bCand;
                   copiedSlots.push({ slot, url: bCand });
@@ -2142,36 +2862,104 @@
               matchedRowA.warnings.push({
                 code: "ambiguous_match",
                 level: "amber",
-                msg: `Có nhiều đơn File A cùng email/ngày với ${rawB.id}, đã chọn ${matchedRowA.order.id}`
+                msg: `Có nhiều đơn File A cùng email/ngày với ${rowB.order.id}, đã chọn ${matchedRowA.order.id}`
               });
             }
 
-            matchedRowA.matchInfo = { matchType, rawBId: String(rawB.id || ""), bNormId: bId, ambiguous, copiedSlots };
+            matchedRowA.matchInfo = {
+              matchType,
+              rawBId: String((rowB.rawB && rowB.rawB.id) || rowB.order.id || ""),
+              bNormId: bId,
+              ambiguous,
+              copiedSlots
+            };
             matchedPairs.push({
               uidA: matchedRowA.uid,
               idA: matchedRowA.order.id,
-              rawB,
+              rawB: rowB.rawB || rowB.order,
               bNormId: bId,
               matchType,
               ambiguous,
               copiedSlots,
               email: matchedRowA.order.email,
               dateA: matchedRowA.order.date,
-              dateB: String(rawB.date || "")
+              dateB: rowB.order.date || String((rowB.rawB && rowB.rawB.date) || "")
             });
+            continue;
           }
-        });
 
-        const newRows = [...unmatchedBMap.values()].map((normB) => ({
-          uid: nextUid(),
-          source: "B",
-          order: normB.order,
-          warnings: normB.warnings,
-          rawA: null,
-          rawB: normB.rawSnapshot,
-          matchInfo: null,
-          collisionInfo: normB.collisionInfo || null
-        }));
+          // Giai đoạn 4: Cảnh báo nghi vấn trùng (khác ngày hoặc khác ID nhưng giống email/giờ/tiền)
+          let collisionInfo = null;
+          if (bId.length >= 11 && bEmail) {
+            const bHm = bTs ? formatDateTime(bTs).slice(11) : "";
+            const p11 = bId.slice(0, 11);
+            const colCands = [
+              ...(prefix11IndexA.get(p11) || []),
+              ...(shortIndexA.get(p11) || [])
+            ].filter((rA) => {
+              const aEmail = String(rA.order.email || "").trim().toLowerCase();
+              return aEmail === bEmail && (isTrailingZeroTrunc(bId, rA.order.id) || isTrailingZeroTrunc(rA.order.id, bId));
+            });
+
+            if (colCands.length > 0) {
+              colCands.sort((x, y) => {
+                const xZero = (x.order.id === `${bId}0` || `${x.order.id}0` === bId) ? 0 : 1;
+                const yZero = (y.order.id === `${bId}0` || `${y.order.id}0` === bId) ? 0 : 1;
+                if (xZero !== yZero) return xZero - yZero;
+                const xHm = x.order.createdTs && formatDateTime(x.order.createdTs).slice(11) === bHm ? 0 : 1;
+                const yHm = y.order.createdTs && formatDateTime(y.order.createdTs).slice(11) === bHm ? 0 : 1;
+                if (xHm !== yHm) return xHm - yHm;
+                return Math.abs((x.order.createdTs || 0) - bTs) - Math.abs((y.order.createdTs || 0) - bTs);
+              });
+              const colA = colCands.find((r) => !matchedARows.has(r.uid)) || colCands[0];
+              const aHm = colA.order.createdTs ? formatDateTime(colA.order.createdTs).slice(11) : "";
+              const sameHm = Boolean(bHm && aHm && bHm === aHm);
+              collisionInfo = {
+                uidA: colA.uid,
+                idA: colA.order.id,
+                dateA: colA.order.date || "",
+                pkgA: colA.order.pkg || "",
+                vndA: colA.order.totalVnd,
+                bId,
+                sameHm
+              };
+              rowB.warnings.push({
+                code: "prefix11_collision",
+                level: "red",
+                msg: `Nghi vấn trùng cụt số 0 với ${colA.order.id} ở File A (cùng tiền tố & email, khác ngày: ${colA.order.date || "—"} vs ${rowB.order.date || "—"}${sameHm ? ` · trùng giờ ${bHm}` : ""})`
+              });
+            }
+          }
+
+          if (!collisionInfo && bEmail && bTs > 0 && rowB.order.totalVnd !== null) {
+            const nearPool = [...rowsA, ...newRows];
+            const nearCand = nearPool.find((other) => {
+              if (other.order.id === bId) return false;
+              const oEmail = String(other.order.email || "").trim().toLowerCase();
+              const oTs = other.order.createdTs || 0;
+              return oEmail === bEmail && oTs > 0 && Math.abs(oTs - bTs) <= 300000 && other.order.totalVnd === rowB.order.totalVnd;
+            });
+            if (nearCand) {
+              collisionInfo = {
+                uidA: nearCand.uid,
+                idA: nearCand.order.id,
+                dateA: nearCand.order.date || "",
+                pkgA: nearCand.order.pkg || "",
+                vndA: nearCand.order.totalVnd,
+                bId,
+                sameHm: true
+              };
+              rowB.warnings.push({
+                code: "possible_dup",
+                level: "amber",
+                msg: `Nghi vấn trùng với ${nearCand.order.id} (cùng email, tạo cách <= 5 phút, cùng ${fmtVnd(rowB.order.totalVnd)}đ)`
+              });
+            }
+          }
+
+          rowB.collisionInfo = collisionInfo;
+          newRows.push(rowB);
+        }
 
         const mergedRows = [...rowsA, ...newRows];
         const result = {
@@ -2182,17 +2970,26 @@
           warningRows: [],
           linkDiffs,
           stats: {
+            rawA: arrA.length,
             totalA: rowsA.length,
+            currentA: rowsA.length,
             totalB: arrB.length,
             addedNew: 0,
             matchedExact: 0,
             matchedSmartZero: 0,
             matchedManual: 0,
             onlyInACount: 0,
-            intraDupSkipped: intraDupCount,
+            intraDupA: dedupA.dupCount,
+            intraDupSkipped: dedupB.dupCount + crossMatchDupB,
             warningCount: 0,
             backfilledLinksCount: linkDiffs.filter((d) => d.applied).length,
-            availableLinksCount: linkDiffs.length
+            availableLinksCount: linkDiffs.length,
+            finance: {
+              aSuccessCount: 0, aSuccessVnd: 0, aSuccessCny: 0,
+              newBSuccessCount: 0, newBSuccessVnd: 0, newBSuccessCny: 0,
+              mergedSuccessCount: 0, mergedSuccessVnd: 0, mergedSuccessCny: 0,
+              pendingCount: 0, failedCount: 0
+            }
           },
           schemaReport: null
         };
@@ -2206,17 +3003,48 @@
         });
         result.mergedRows.sort((a, b) => (b.order.createdTs || 0) - (a.order.createdTs || 0));
         const matchedUids = new Set(result.matchedPairs.map((p) => p.uidA));
+        const rowsA = result.mergedRows.filter((r) => r.source === "A");
         result.newRows = result.mergedRows.filter((r) => r.source === "B");
-        result.onlyInARows = result.mergedRows.filter((r) => r.source === "A" && !matchedUids.has(r.uid));
+        result.onlyInARows = rowsA.filter((r) => !matchedUids.has(r.uid));
         result.warningRows = result.mergedRows.filter((r) => r.warnings.length > 0);
         result.schemaReport = evaluateExportSchema(result.mergedRows, pkMap);
 
+        result.stats.currentA = rowsA.length;
         result.stats.addedNew = result.newRows.length;
         result.stats.matchedExact = result.matchedPairs.filter((p) => p.matchType === "exact").length;
-        result.stats.matchedSmartZero = result.matchedPairs.filter((p) => p.matchType === "smart_zero").length;
+        result.stats.matchedSmartZero = result.matchedPairs.filter((p) => ["smart_zero", "smart_zero_reverse", "smart_dh"].includes(p.matchType)).length;
         result.stats.matchedManual = result.matchedPairs.filter((p) => p.matchType === "manual_merge").length;
         result.stats.onlyInACount = result.onlyInARows.length;
         result.stats.warningCount = result.warningRows.length;
+
+        const fin = {
+          aSuccessCount: 0, aSuccessVnd: 0, aSuccessCny: 0,
+          newBSuccessCount: 0, newBSuccessVnd: 0, newBSuccessCny: 0,
+          mergedSuccessCount: 0, mergedSuccessVnd: 0, mergedSuccessCny: 0,
+          pendingCount: 0, failedCount: 0
+        };
+        for (const r of result.mergedRows) {
+          const o = r.order;
+          if (o.status === "pending") fin.pendingCount++;
+          else if (o.status === "failed") fin.failedCount++;
+          if (o.status === "success") {
+            const vnd = Number(o.totalVnd) || 0;
+            const cny = Number(o.totalCny) || 0;
+            fin.mergedSuccessCount++;
+            fin.mergedSuccessVnd += vnd;
+            fin.mergedSuccessCny = Math.round((fin.mergedSuccessCny + cny) * 100) / 100;
+            if (r.source === "A") {
+              fin.aSuccessCount++;
+              fin.aSuccessVnd += vnd;
+              fin.aSuccessCny = Math.round((fin.aSuccessCny + cny) * 100) / 100;
+            } else {
+              fin.newBSuccessCount++;
+              fin.newBSuccessVnd += vnd;
+              fin.newBSuccessCny = Math.round((fin.newBSuccessCny + cny) * 100) / 100;
+            }
+          }
+        }
+        result.stats.finance = fin;
         return result;
       }
 
@@ -2226,20 +3054,15 @@
         const dupRow = result.mergedRows[dupIdx];
         const targetUid = explicitTargetUid
           || (dupRow.collisionInfo && dupRow.collisionInfo.uidA)
-          || (result.mergedRows.find((r) => r.uid !== dupUid && r.source === "A" && (r.order.id === `${dupRow.order.id}0` || r.order.id.slice(0, 11) === dupRow.order.id)) || {}).uid;
+          || (result.mergedRows.find((r) => r.uid !== dupUid && r.source === "A" && (r.order.id === `${dupRow.order.id}0` || r.order.id.slice(0, 11) === dupRow.order.id || dupRow.order.id.slice(0, 11) === r.order.id)) || {}).uid;
 
         const targetRow = targetUid ? result.mergedRows.find((r) => r.uid === targetUid) : null;
         const copiedSlots = [];
         if (targetRow) {
           if (copyLinks) {
-            for (const slot of ["info1", "info2", "info3"]) {
-              const aVal = targetRow.order[slot];
-              const bVal = dupRow.order[slot];
-              if ((aVal === null || aVal === "") && bVal && isUrl(bVal)) {
-                targetRow.order[slot] = bVal;
-                copiedSlots.push({ slot, url: bVal });
-              }
-            }
+            const donor = dupRow.rawB || dupRow.order;
+            const slots = backfillOrderLinks(targetRow.order, donor);
+            copiedSlots.push(...slots);
           }
           if (!result.matchedPairs.some((p) => p.uidA === targetRow.uid)) {
             const rawB = dupRow.rawB || dupRow.order;
@@ -2258,6 +3081,7 @@
           }
         }
         result.mergedRows.splice(dupIdx, 1);
+        result.matchedPairs = result.matchedPairs.filter((p) => p.uidA !== dupUid);
         recomputeResultDerived(result, pkgsMap);
         return {
           removedId: dupRow.order.id,
@@ -2266,18 +3090,58 @@
         };
       }
 
+      function dedupeMergedRowsById(result, pkgsMap) {
+        if (!result || !Array.isArray(result.mergedRows)) return { removed: 0 };
+        const keeperById = new Map();
+        const removeUids = new Set();
+        for (const r of result.mergedRows) {
+          const nid = normId(r.order.id);
+          if (!nid) continue;
+          if (!keeperById.has(nid)) {
+            keeperById.set(nid, r);
+          } else {
+            const prev = keeperById.get(nid);
+            const scorePrev = (prev.source === "A" ? 1000 : 0) + orderQualityScore(prev.order);
+            const scoreCur = (r.source === "A" ? 1000 : 0) + orderQualityScore(r.order);
+            if (scoreCur > scorePrev) {
+              backfillOrderLinks(r.order, prev.order);
+              removeUids.add(prev.uid);
+              keeperById.set(nid, r);
+            } else {
+              backfillOrderLinks(prev.order, r.order);
+              removeUids.add(r.uid);
+            }
+          }
+        }
+        if (removeUids.size > 0) {
+          result.mergedRows = result.mergedRows.filter((r) => !removeUids.has(r.uid));
+          result.matchedPairs = result.matchedPairs.filter((p) => !removeUids.has(p.uidA));
+          recomputeResultDerived(result, pkgsMap);
+        }
+        return { removed: removeUids.size };
+      }
+
       root.ChuanHoaCore = {
         TARGET_SCHEMA_COLS,
         COLUMN_META,
         LEGACY_KEYS,
+        DEFAULT_PKGS_URL,
+        FALLBACK_PKGS_URL,
         DEFAULT_PKGS,
         normId,
+        normalizePkgEntry,
+        extractPackagesPayload,
+        mergeSyncedPkgs,
+        isOldPkg,
         pkgStr,
         unitDaysOf,
         formatDmy,
         formatDateTime,
         validateDmy,
         parseVnDateTime,
+        syncOrderCreatedDate,
+        generateOrderId,
+        createNewOrderRecord,
         addDaysToDmy,
         detectPackage,
         normalizeFileAOrder,
@@ -2288,6 +3152,7 @@
         reconcileAndMerge,
         recomputeResultDerived,
         mergeDuplicateIntoTarget,
+        dedupeMergedRowsById,
         isUrl,
         isCnyMethod,
         fmtVnd
@@ -2299,20 +3164,70 @@
     (function () {
       "use strict";
       const C = window.ChuanHoaCore;
+      const STORAGE_PKGS_KEY = "chuanhoakv_pkgs_v2";
+      const STORAGE_CFG_KEY = "chuanhoakv_pkgs_cfg_v2";
+
+      const COMPACT_COLS = ["email", "status", "pkgId", "qty", "totalVnd", "totalCny", "days", "expDate", "date", "info1"];
+      const SORTABLE_COLS = new Set(["id", "date", "createdTs", "totalVnd", "status"]);
+
+      function loadStoredPkgs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_PKGS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object" && Object.keys(parsed).length > 0) {
+              const out = {};
+              for (const [k, v] of Object.entries(parsed)) {
+                const np = C.normalizePkgEntry({ id: k, ...v });
+                if (np) out[np.id] = np;
+              }
+              if (Object.keys(out).length > 0) return out;
+            }
+          }
+        } catch {}
+        return JSON.parse(JSON.stringify(C.DEFAULT_PKGS));
+      }
+
+      function loadStoredCfg() {
+        const def = {
+          apiUrl: C.DEFAULT_PKGS_URL,
+          autoSync: true,
+          lastSyncedAt: 0,
+          lastSyncSource: "default",
+          lastSyncOk: false
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_CFG_KEY);
+          if (raw) return { ...def, ...JSON.parse(raw) };
+        } catch {}
+        return def;
+      }
 
       const state = {
-        pkgs: JSON.parse(JSON.stringify(C.DEFAULT_PKGS)),
+        pkgs: loadStoredPkgs(),
+        pkgsCfg: loadStoredCfg(),
         rawA: null,
         rawB: null,
         result: null,
         activeView: "new",
         inspUid: null,
         selectedUids: new Set(),
-        lastUndo: null
+        lastUndo: null,
+        colMode: "compact",
+        sortBy: "createdTs",
+        sortDir: "desc",
+        editingPkgId: null
       };
 
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      function savePkgsToStorage() {
+        try { localStorage.setItem(STORAGE_PKGS_KEY, JSON.stringify(state.pkgs)); } catch {}
+      }
+      function saveCfgToStorage() {
+        try { localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(state.pkgsCfg)); } catch {}
+      }
 
       function showToast(msg, actionLabel, actionFn) {
         const el = $("toast");
@@ -2336,6 +3251,152 @@
           el.classList.add("hidden-toast");
           actBtn.classList.add("hidden");
         }, actionLabel ? 5500 : 3200);
+      }
+
+      function updatePkgsHeaderBadge() {
+        const count = Object.keys(state.pkgs).length;
+        $("pkgsCount").textContent = count;
+        const dot = $("pkgsSyncDot");
+        const tag = $("pkgsSyncTag");
+        const modalStatus = $("pkgsModalSyncStatus");
+        const meta = $("pkgsLastSyncMeta");
+
+        if (state.pkgsCfg.lastSyncOk) {
+          dot.className = "sync-dot ok";
+          tag.textContent = "KV ✓";
+          tag.style.color = "var(--sb-emerald-text)";
+          if (modalStatus) {
+            modalStatus.className = "pill pill-emerald font-mono";
+            modalStatus.textContent = "Đã đồng bộ KV";
+          }
+        } else if (state.pkgsCfg.lastSyncedAt > 0) {
+          dot.className = "sync-dot warn";
+          tag.textContent = "Offline";
+          tag.style.color = "var(--sb-amber-text)";
+          if (modalStatus) {
+            modalStatus.className = "pill pill-amber font-mono";
+            modalStatus.textContent = "Dùng cache cục bộ";
+          }
+        } else {
+          dot.className = "sync-dot cache";
+          tag.textContent = "Cache";
+          tag.style.color = "var(--sb-blue)";
+          if (modalStatus) {
+            modalStatus.className = "pill pill-blue font-mono";
+            modalStatus.textContent = "Cache / Mặc định";
+          }
+        }
+        if (meta) {
+          meta.textContent = state.pkgsCfg.lastSyncedAt
+            ? `Cập nhật lúc: ${C.formatDateTime(state.pkgsCfg.lastSyncedAt)}`
+            : "Chưa đồng bộ trực tuyến";
+        }
+      }
+
+      async function fetchWithTimeout(url, ms = 7000) {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), ms);
+        try {
+          const sep = url.includes("?") ? "&" : "?";
+          const res = await fetch(`${url}${sep}_t=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } finally {
+          clearTimeout(t);
+        }
+      }
+
+      window.syncPkgsFromKv = async function (silent = false) {
+        const inputEl = $("pkgsApiUrlInput");
+        const primaryUrl = (inputEl && inputEl.value.trim()) || state.pkgsCfg.apiUrl || C.DEFAULT_PKGS_URL;
+        state.pkgsCfg.apiUrl = primaryUrl;
+        saveCfgToStorage();
+
+        const btn = $("btnSyncPkgsNow");
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Đang đồng bộ...";
+        }
+
+        const urlsToTry = [primaryUrl];
+        if (primaryUrl === C.DEFAULT_PKGS_URL && C.FALLBACK_PKGS_URL !== primaryUrl) {
+          urlsToTry.push(C.FALLBACK_PKGS_URL);
+        }
+
+        let payload = null;
+        let usedUrl = primaryUrl;
+        let lastErr = null;
+        for (const u of urlsToTry) {
+          try {
+            const j = await fetchWithTimeout(u, 7000);
+            const arr = C.extractPackagesPayload(j);
+            if (arr.length > 0) {
+              payload = arr;
+              usedUrl = u;
+              break;
+            }
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "↻ Đồng bộ KV ngay";
+        }
+
+        if (payload) {
+          state.pkgs = C.mergeSyncedPkgs(state.pkgs, payload, "sync");
+          state.pkgsCfg.lastSyncedAt = Date.now();
+          state.pkgsCfg.lastSyncSource = usedUrl;
+          state.pkgsCfg.lastSyncOk = true;
+          savePkgsToStorage();
+          saveCfgToStorage();
+          updatePkgsHeaderBadge();
+          renderPkgsTable();
+          if (state.result) refreshAfterMutation();
+          if (!silent) showToast(`Đã đồng bộ ${Object.keys(state.pkgs).length} gói từ KV (${usedUrl.includes("workers.dev") ? "Worker" : "Pages"})`);
+          return true;
+        } else {
+          state.pkgsCfg.lastSyncOk = false;
+          saveCfgToStorage();
+          updatePkgsHeaderBadge();
+          if (!silent) showToast(`Không đồng bộ được KV (${lastErr ? lastErr.message : "rỗng"}), đang dùng bản lưu cục bộ`);
+          return false;
+        }
+      };
+
+      window.toggleAutoSyncPkgs = function (checked) {
+        state.pkgsCfg.autoSync = Boolean(checked);
+        saveCfgToStorage();
+      };
+
+      window.setPkgsApiPreset = function (url) {
+        $("pkgsApiUrlInput").value = url;
+        state.pkgsCfg.apiUrl = url;
+        saveCfgToStorage();
+        window.syncPkgsFromKv(false);
+      };
+
+      function buildPkgSelectOptions(selectedId, includeLabel) {
+        const list = Object.values(state.pkgs);
+        const active = list.filter((p) => !p.old && !p.hidden);
+        const hidden = list.filter((p) => !p.old && p.hidden);
+        const old = list.filter((p) => p.old);
+
+        const optHtml = (p) => {
+          const text = includeLabel ? `${p.id} — ${C.pkgStr(p)}` : `${p.id} (${p.d} · ${C.fmtVnd(p.vnd)}đ${p.old ? " cũ" : ""})`;
+          return `<option value="${esc(p.id)}" ${selectedId === p.id ? "selected" : ""}>${esc(text)}</option>`;
+        };
+
+        let html = `<option value="">-- null --</option>`;
+        if (selectedId && !state.pkgs[selectedId]) {
+          html += `<option value="${esc(selectedId)}" selected>⚠ [Ngoài PKGS] ${esc(selectedId)}</option>`;
+        }
+        if (active.length) html += `<optgroup label="Gói hiện hành">${active.map(optHtml).join("")}</optgroup>`;
+        if (hidden.length) html += `<optgroup label="Gói ẩn trên web">${hidden.map(optHtml).join("")}</optgroup>`;
+        if (old.length) html += `<optgroup label="Gói giá cũ (Lịch sử)">${old.map(optHtml).join("")}</optgroup>`;
+        return html;
       }
 
       function setupDropzone(zoneId, fileInputId, textInputId, labelId, statusId, which) {
@@ -2441,6 +3502,14 @@
         state.selectedUids.clear();
         state.lastUndo = null;
         state.result = C.reconcileAndMerge(parsed.a, parsed.b, state.pkgs, opts);
+
+        // Thu gọn khung nạp file sau khi đối chiếu để nhường không gian cho bảng dữ liệu
+        $("importDock").classList.add("hidden");
+        $("importCollapsedBar").classList.remove("hidden");
+        $("collapsedSummaryA").textContent = `File A: ${state.result.stats.totalA}`;
+        $("collapsedSummaryB").textContent = `File B: ${state.result.stats.totalB}`;
+        $("collapsedSummaryStatus").textContent = `→ Sau gộp: ${state.result.mergedRows.length} đơn (khử trùng nội bộ A:${state.result.stats.intraDupA} · B:${state.result.stats.intraDupSkipped})`;
+
         refreshAfterMutation();
 
         if (state.result.stats.addedNew === 0 && state.result.stats.warningCount > 0) {
@@ -2451,7 +3520,7 @@
           state.activeView = "all";
         }
         setActiveView(state.activeView);
-        showToast(`Xong! +${state.result.stats.addedNew} đơn mới · Khớp ${state.result.stats.matchedExact} exact + ${state.result.stats.matchedSmartZero} bù số 0`);
+        showToast(`Xong! +${state.result.stats.addedNew} đơn mới · Khớp ${state.result.stats.matchedExact} exact + ${state.result.stats.matchedSmartZero} thông minh`);
       };
 
       function refreshAfterMutation() {
@@ -2477,14 +3546,29 @@
         if (n > 0) $("bulkCountLabel").textContent = n;
       }
 
+      function getSureDuplicateRows() {
+        if (!state.result) return [];
+        return state.result.mergedRows.filter((r) =>
+          r.source === "B" && r.warnings.some((w) => w.code === "prefix11_collision") && r.collisionInfo && r.collisionInfo.sameHm
+        );
+      }
+
       function updateKPIs() {
         const s = state.result.stats;
-        $("kpiTotalA").textContent = s.totalA;
+        const fin = s.finance || {};
+        $("kpiTotalA").textContent = s.currentA;
         $("kpiTotalB").textContent = s.totalB;
         $("kpiNewB").textContent = s.addedNew;
-        $("kpiExact").textContent = s.matchedExact;
-        $("kpiSmartZero").textContent = s.matchedSmartZero + (s.matchedManual || 0);
+        $("kpiExact").textContent = s.matchedExact + s.matchedSmartZero + (s.matchedManual || 0);
+        $("kpiSmartZero").textContent = state.result.mergedRows.length;
         $("kpiWarnings").textContent = s.warningCount;
+
+        $("kpiSubA").textContent = `${fin.aSuccessCount || 0} success · ${C.fmtVnd(fin.aSuccessVnd || 0)}đ`;
+        $("kpiSubB").textContent = `Trùng nội bộ B: ${s.intraDupSkipped || 0}`;
+        $("kpiSubNewB").textContent = `${fin.newBSuccessCount || 0} success · ${C.fmtVnd(fin.newBSuccessVnd || 0)}đ`;
+        $("kpiSubMatched").textContent = `${s.matchedExact} exact · ${s.matchedSmartZero} bù 0 · ${s.matchedManual || 0} tay`;
+        $("kpiSubMerged").textContent = `${fin.mergedSuccessCount || 0} success · ${C.fmtVnd(fin.mergedSuccessVnd || 0)}đ`;
+        $("kpiSubWarn").textContent = `${s.warningCount} đơn cần rà soát`;
 
         $("cntViewNew").textContent = state.result.newRows.length;
         $("cntViewWarnings").textContent = state.result.warningRows.length;
@@ -2494,10 +3578,17 @@
 
         const formulaEl = $("reconcileFormula");
         formulaEl.classList.remove("hidden");
-        formulaEl.textContent = `${s.totalA} (A) + ${state.result.newRows.length} (Mới B) = ${state.result.mergedRows.length} · Thiếu ở B: ${state.result.onlyInARows.length}`;
+        formulaEl.textContent = `${s.currentA} (A) + ${s.addedNew} (Mới B) = ${state.result.mergedRows.length} · Thiếu ở B: ${state.result.onlyInARows.length}`;
 
         const hasInvalidDates = state.result.mergedRows.some((r) => r.warnings.some((w) => w.code === "invalid_exp_date"));
         $("btnBatchClampDates").classList.toggle("hidden", !hasInvalidDates);
+
+        const sureDups = getSureDuplicateRows();
+        const batchBtn = $("btnQuickBatchDedupe");
+        batchBtn.classList.toggle("hidden", sureDups.length === 0);
+        if (sureDups.length > 0) {
+          batchBtn.textContent = `Gộp nhanh bản trùng giờ (${sureDups.length})`;
+        }
 
         const hasDiffs = state.result.linkDiffs.length > 0;
         const diffBtn = $("btnPreviewLinkDiff");
@@ -2555,15 +3646,75 @@
           btn.classList.toggle("active", btn.dataset.view === view);
         });
         const titles = {
-          new: "Đơn mới sẽ thêm từ Web 1 (File B)",
+          new: "Đơn mới sẽ thêm từ File B",
           warnings: "Cảnh báo & Bất thường cần rà soát",
           matched: "Đơn đã khớp (Giữ bản File A — Không thêm trùng)",
-          only_in_a: "Chỉ có ở File A (Thiếu hoặc lệch ở Web 1)",
+          only_in_a: "Chỉ có ở File A (Thiếu hoặc lệch ở File B)",
           all: "Toàn bộ dữ liệu sau gộp (36 cột chuẩn ALL_ORDERS)"
         };
         $("activeViewTitle").textContent = titles[view] || "";
         renderGrid();
       };
+
+      window.setColMode = function (mode) {
+        state.colMode = mode === "full" ? "full" : "compact";
+        $("btnColModeCompact").classList.toggle("active", state.colMode === "compact");
+        $("btnColModeFull").classList.toggle("active", state.colMode === "full");
+        renderGrid();
+      };
+
+      function updateFilterResetBtn() {
+        const dirty = Boolean(
+          $("searchInput").value.trim()
+          || $("statusFilter").value !== "all"
+          || $("monthFilter").value !== "all"
+          || $("methodFilter").value !== "all"
+          || $("pkgTypeFilter").value !== "all"
+          || $("warningTypeFilter").value !== "all"
+        );
+        $("btnResetFilters").classList.toggle("hidden", !dirty);
+      }
+
+      window.onFilterChanged = function () {
+        updateFilterResetBtn();
+        renderGrid();
+      };
+
+      window.resetFilters = function () {
+        $("searchInput").value = "";
+        $("statusFilter").value = "all";
+        $("monthFilter").value = "all";
+        $("methodFilter").value = "all";
+        $("pkgTypeFilter").value = "all";
+        $("warningTypeFilter").value = "all";
+        updateFilterResetBtn();
+        renderGrid();
+      };
+
+      window.toggleSort = function (col) {
+        const key = col === "date" ? "createdTs" : col;
+        if (!SORTABLE_COLS.has(col) && !SORTABLE_COLS.has(key)) return;
+        if (state.sortBy === key) {
+          state.sortDir = state.sortDir === "desc" ? "asc" : "desc";
+        } else {
+          state.sortBy = key;
+          state.sortDir = key === "id" || key === "status" ? "asc" : "desc";
+        }
+        renderGrid();
+      };
+
+      function sortRows(rows) {
+        const key = state.sortBy;
+        const dir = state.sortDir === "asc" ? 1 : -1;
+        return [...rows].sort((a, b) => {
+          const va = a.order[key];
+          const vb = b.order[key];
+          if (key === "createdTs" || key === "totalVnd") {
+            return ((Number(va) || 0) - (Number(vb) || 0)) * dir;
+          }
+          return String(va || "").localeCompare(String(vb || "")) * dir;
+        });
+      }
 
       function matchesFilters(row) {
         const q = $("searchInput").value.trim().toLowerCase();
@@ -2584,14 +3735,14 @@
         if (me === "weixin" && !/weixin|wechat/i.test(o.method || "")) return false;
         if (me === "manual" && !/manual/i.test(o.method || "")) return false;
 
-        const isOld = ["o1", "o2", "o3"].includes(o.pkgId) || String(o.pkg).includes("[Giá cũ]");
+        const isOld = C.isOldPkg(o, state.pkgs);
         if (pt === "new" && isOld) return false;
         if (pt === "old" && !isOld) return false;
 
         if (wt !== "all" && !row.warnings.some((w) => w.code === wt)) return false;
 
         if (q) {
-          const hay = `${o.id} ${o.email} ${o.nickname || ""} ${o.pkg} ${o.info1 || ""} ${o.info2 || ""} ${o.info3 || ""}`.toLowerCase();
+          const hay = `${o.id} ${o.email} ${o.nickname || ""} ${o.pkg} ${o.pkgId || ""} ${o.info1 || ""} ${o.info2 || ""} ${o.info3 || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2601,7 +3752,7 @@
         const pairs = state.result.matchedPairs.filter((p) => {
           const q = $("searchInput").value.trim().toLowerCase();
           if (!q) return true;
-          return `${p.idA} ${p.rawB.id} ${p.email}`.toLowerCase().includes(q);
+          return `${p.idA} ${p.rawB.id || p.bNormId} ${p.email}`.toLowerCase().includes(q);
         });
         $("filteredCountLabel").textContent = `${pairs.length} cặp khớp`;
 
@@ -2612,7 +3763,7 @@
             <th class="sticky-1">#</th>
             <th class="sticky-2">Thao tác</th>
             <th class="sticky-3">ID File A (Chuẩn) <span class="pk-badge">PK</span></th>
-            <th>ID File B (Gốc Web 1)</th>
+            <th>ID File B (Gốc)</th>
             <th>Loại khớp</th>
             <th>Email</th>
             <th>Ngày File B</th>
@@ -2623,9 +3774,12 @@
           </tr>
         `;
         $("gridBody").innerHTML = pairs.map((p, idx) => {
-          const tierPill = p.matchType === "smart_zero"
-            ? `<span class="pill pill-blue">Smart +0</span>`
-            : (p.matchType === "manual_merge" ? `<span class="pill pill-blue">Gộp tay +0</span>` : `<span class="pill pill-emerald">100% Exact</span>`);
+          let tierPill = `<span class="pill pill-emerald">100% Exact</span>`;
+          if (p.matchType === "smart_zero") tierPill = `<span class="pill pill-blue">Smart +0</span>`;
+          else if (p.matchType === "smart_zero_reverse") tierPill = `<span class="pill pill-blue">Ngược +0 (B đủ)</span>`;
+          else if (p.matchType === "smart_dh") tierPill = `<span class="pill pill-blue">Khớp bỏ DH</span>`;
+          else if (p.matchType === "manual_merge") tierPill = `<span class="pill pill-blue">Gộp tay</span>`;
+
           const ambPill = p.ambiguous ? ` <span class="pill pill-amber">Multi-cand</span>` : "";
           const rowA = state.result.mergedRows.find((r) => r.uid === p.uidA);
           const vndStr = rowA && rowA.order.totalVnd !== null ? `${C.fmtVnd(rowA.order.totalVnd)}đ` : `<span class="null-val">NULL</span>`;
@@ -2644,7 +3798,7 @@
                 </div>
               </td>
               <td class="sticky-3 font-mono" style="font-weight:600;">${esc(p.idA)}</td>
-              <td class="font-mono">${esc(p.rawB.id)}</td>
+              <td class="font-mono">${esc(p.rawB.id || p.bNormId)}</td>
               <td>${tierPill}${ambPill}</td>
               <td class="font-mono">${esc(p.email)}</td>
               <td class="font-mono">${esc(p.dateB)}</td>
@@ -2663,9 +3817,8 @@
         const uid = row.uid;
 
         if (col === "pkgId") {
-          const opts = Object.values(state.pkgs).map((p) => `<option value="${esc(p.id)}" ${o.pkgId === p.id ? "selected" : ""}>${esc(p.id)} (${esc(p.d)} · ${C.fmtVnd(p.vnd)}đ${p.old ? " cũ" : ""})</option>`).join("");
           return `<select class="cell-edit-select" onchange="onInlineEdit('${uid}','pkgId',this.value)">
-            <option value="">-- null --</option>${opts}
+            ${buildPkgSelectOptions(o.pkgId, false)}
           </select>`;
         }
         if (col === "status") {
@@ -2675,6 +3828,9 @@
             <option value="failed" ${val === "failed" ? "selected" : ""}>failed</option>
           </select>`;
         }
+        if (col === "qty") {
+          return `<input class="cell-edit-input" style="width:44px;text-align:right;" value="${val !== null && val !== undefined ? esc(val) : 1}" onchange="onInlineEdit('${uid}','qty',this.value)" />`;
+        }
         if (col === "totalVnd" || col === "totalCny" || col === "days") {
           const w = col === "days" ? "58px" : "86px";
           return `<input class="cell-edit-input" style="width:${w};text-align:right;" value="${val !== null && val !== undefined ? esc(val) : ""}" placeholder="NULL" onchange="onInlineEdit('${uid}','${col}',this.value)" />`;
@@ -2682,6 +3838,10 @@
         if (col === "expDate") {
           const bad = o.expDate && !C.validateDmy(o.expDate).valid;
           return `<input class="cell-edit-input" style="width:94px;${bad ? 'color:var(--sb-red);font-weight:700;border-color:var(--sb-red-border);background:var(--sb-red-soft);' : ''}" value="${esc(val || "")}" onchange="onInlineEdit('${uid}','expDate',this.value)" />`;
+        }
+        if (col === "date") {
+          const bad = !o.createdTs || o.createdTs <= 0;
+          return `<input class="cell-edit-input" style="width:128px;${bad ? 'color:var(--sb-red);font-weight:700;border-color:var(--sb-red-border);background:var(--sb-red-soft);' : ''}" value="${esc(val || "")}" placeholder="DD/MM/YYYY" title="createdTs: ${o.createdTs || 0}" onchange="onInlineEdit('${uid}','date',this.value)" />`;
         }
         if (col === "info1") {
           return `<input class="cell-edit-input" style="width:170px;" value="${esc(val || "")}" placeholder="NULL" onchange="onInlineEdit('${uid}','info1',this.value)" />`;
@@ -2722,22 +3882,32 @@
         else if (state.activeView === "warnings") baseRows = state.result.warningRows;
         else if (state.activeView === "only_in_a") baseRows = state.result.onlyInARows;
 
-        const rows = baseRows.filter(matchesFilters);
+        const rows = sortRows(baseRows.filter(matchesFilters));
         lastVisibleUids = rows.map((r) => r.uid);
         $("filteredCountLabel").textContent = `${rows.length} dòng`;
 
         const allSel = rows.length > 0 && rows.every((r) => state.selectedUids.has(r.uid));
-        const extraCols = C.TARGET_SCHEMA_COLS.filter((c) => c !== "id");
+        const extraCols = state.colMode === "compact"
+          ? COMPACT_COLS
+          : C.TARGET_SCHEMA_COLS.filter((c) => c !== "id");
+
+        const sortArrow = (col) => {
+          const key = col === "date" ? "createdTs" : col;
+          if (state.sortBy !== key) return "";
+          return `<span class="sort-ind">${state.sortDir === "asc" ? "▲" : "▼"}</span>`;
+        };
+
         $("gridHead").innerHTML = `
           <tr>
             <th class="sticky-sel"><input type="checkbox" ${allSel ? "checked" : ""} onchange="toggleSelectAllVisible(this.checked)" title="Chọn tất cả đang hiển thị" /></th>
             <th class="sticky-1">#</th>
             <th class="sticky-2">Thao tác</th>
-            <th class="sticky-3"><span class="th-inner"><span class="pk-badge">PK</span> id <span class="col-type">text</span></span></th>
+            <th class="sticky-3 th-sortable" onclick="toggleSort('id')"><span class="th-inner"><span class="pk-badge">PK</span> id <span class="col-type">text</span> ${sortArrow("id")}</span></th>
             <th><span class="th-inner">Audit &amp; Sửa nhanh</span></th>
             ${extraCols.map((c) => {
               const meta = C.COLUMN_META[c] || { type: "text" };
-              return `<th><span class="th-inner">${c} <span class="col-type">${meta.type}</span></span></th>`;
+              const sortable = SORTABLE_COLS.has(c);
+              return `<th class="${sortable ? "th-sortable" : ""}" ${sortable ? `onclick="toggleSort('${c}')"` : ""}><span class="th-inner">${c} <span class="col-type">${meta.type}</span> ${sortable ? sortArrow(c) : ""}</span></th>`;
             }).join("")}
           </tr>
         `;
@@ -2755,10 +3925,10 @@
           }).join(" ");
 
           const quickFixes = [];
-          const hasColWarn = row.warnings.some((w) => w.code === "prefix11_collision");
+          const hasColWarn = row.warnings.some((w) => w.code === "prefix11_collision" || w.code === "possible_dup");
           if (hasColWarn) {
-            const targetLabel = row.collisionInfo && row.collisionInfo.idA ? row.collisionInfo.idA : "File A";
-            quickFixes.push(`<button class="btn btn-xs btn-danger" onclick="mergeDuplicateIntoA('${row.uid}')" title="Giữ bản ${esc(targetLabel)} ở File A và xóa dòng trùng này">Xóa bản trùng (giữ ${esc(targetLabel)})</button>`);
+            const targetLabel = row.collisionInfo && row.collisionInfo.idA ? row.collisionInfo.idA : "bản chính";
+            quickFixes.push(`<button class="btn btn-xs btn-danger" onclick="mergeDuplicateIntoA('${row.uid}')" title="Giữ bản ${esc(targetLabel)} và xóa dòng trùng này">Xóa bản trùng (giữ ${esc(targetLabel)})</button>`);
             quickFixes.push(`<button class="btn btn-xs" onclick="dismissCollisionWarning('${row.uid}')" title="Xác nhận là 2 đơn riêng biệt và ẩn cảnh báo">Giữ cả 2</button>`);
           }
           if (o.id && o.id.length === 11) {
@@ -2801,6 +3971,25 @@
         return state.result ? state.result.mergedRows.find((r) => r.uid === uid) : null;
       }
 
+      function applyPkgMathToOrder(o, pk, qtyOverride) {
+        if (!pk) return;
+        let qty = qtyOverride !== undefined ? qtyOverride : Math.max(1, parseInt(o.qty, 10) || 1);
+        if (pk.m === 0) {
+          qty = 1;
+          o.days = null;
+          if (!o.expDate) o.expDate = "Vĩnh viễn";
+        } else {
+          o.days = C.unitDaysOf(pk) * qty;
+          if (o.expDate === "Vĩnh viễn") o.expDate = o.createdTs ? C.addDaysToDmy(C.formatDmy(o.createdTs), o.days) : "";
+        }
+        o.qty = qty;
+        o.pkg = C.pkgStr(pk);
+        if (o.status !== "failed") {
+          o.totalVnd = Math.round(pk.vnd * qty);
+        }
+        o.totalCny = C.isCnyMethod(o.method) && pk.cny > 0 ? Math.round(pk.cny * qty * 100) / 100 : null;
+      }
+
       window.onInlineEdit = function (uid, field, val) {
         const row = findRow(uid);
         if (!row) return;
@@ -2808,36 +3997,77 @@
         if (field === "pkgId") {
           o.pkgId = val || null;
           if (val && state.pkgs[val]) {
-            const pk = state.pkgs[val];
-            o.pkg = C.pkgStr(pk);
-            if (pk.m === 0) {
-              o.days = null;
-              o.qty = 1;
-            }
-            if (o.status !== "failed") {
-              o.totalVnd = Math.round(pk.vnd * (o.qty || 1));
-            }
-            o.totalCny = C.isCnyMethod(o.method) && pk.cny > 0 ? Math.round(pk.cny * (o.qty || 1) * 100) / 100 : null;
+            applyPkgMathToOrder(o, state.pkgs[val]);
+          }
+        } else if (field === "qty") {
+          const n = Number(String(val).trim());
+          if (!isFinite(n) || n < 1) {
+            showToast("Số lượng (qty) phải >= 1");
+            renderGrid();
+            return;
+          }
+          const q = Math.round(n);
+          o.qty = q;
+          if (o.pkgId && state.pkgs[o.pkgId]) {
+            applyPkgMathToOrder(o, state.pkgs[o.pkgId], q);
           }
         } else if (field === "status") {
           o.status = val;
         } else if (field === "totalVnd") {
           const t = String(val).trim();
-          o.totalVnd = t === "" ? null : Math.round(Number(t));
+          if (t === "") o.totalVnd = null;
+          else {
+            const n = Number(t);
+            if (!isFinite(n) || n < 0) {
+              showToast("totalVnd không hợp lệ!");
+              renderGrid();
+              return;
+            }
+            o.totalVnd = Math.round(n);
+          }
         } else if (field === "totalCny") {
           const t = String(val).trim();
-          o.totalCny = t === "" ? null : Math.round(Number(t) * 100) / 100;
+          if (t === "") o.totalCny = null;
+          else {
+            const n = Number(t);
+            if (!isFinite(n) || n < 0) {
+              showToast("totalCny không hợp lệ!");
+              renderGrid();
+              return;
+            }
+            o.totalCny = Math.round(n * 100) / 100;
+          }
         } else if (field === "days") {
           const t = String(val).trim();
-          o.days = t === "" ? null : parseInt(t, 10);
+          if (t === "") o.days = null;
+          else {
+            const n = Number(t);
+            if (!isFinite(n) || n < 0) {
+              showToast("Số ngày không hợp lệ!");
+              renderGrid();
+              return;
+            }
+            o.days = Math.round(n);
+          }
         } else if (field === "expDate") {
           const chk = C.validateDmy(val);
           o.expDate = chk.valid && chk.normalized ? chk.normalized : String(val).trim();
+        } else if (field === "date") {
+          const res = C.syncOrderCreatedDate(o, val, o.createdTs);
+          if (!res.ok) {
+            showToast(res.error);
+            renderGrid();
+            return;
+          }
+          row.warnings = row.warnings.filter((w) => w.code !== "invalid_date");
+          refreshAfterMutation();
+          showToast(`Đã cập nhật ngày tạo ${res.date} (ts: ${res.ts})`);
+          return;
         } else if (field === "info1") {
           const t = String(val).trim();
           o.info1 = t === "" ? null : t;
         }
-        row.warnings = row.warnings.filter((w) => !["pkg_conflict", "auto_vnd", "clamped_exp_date", "junk_info"].includes(w.code));
+        row.warnings = row.warnings.filter((w) => !["pkg_conflict", "auto_vnd", "clamped_exp_date", "junk_info", "zero_vnd_success"].includes(w.code));
         refreshAfterMutation();
         showToast(`Đã cập nhật ${field} cho ${o.id}`);
       };
@@ -2919,10 +4149,23 @@
         showToast(label, "Hoàn tác", window.undoLastDelete);
       };
 
+      window.batchMergeSureDuplicates = function () {
+        const list = getSureDuplicateRows();
+        if (!list.length) return;
+        snapshotForUndo(`Gộp nhanh ${list.length} bản trùng giờ`);
+        let count = 0;
+        for (const r of list) {
+          const res = C.mergeDuplicateIntoTarget(state.result, r.uid, r.collisionInfo?.uidA, true, state.pkgs);
+          if (res) count++;
+        }
+        refreshAfterMutation();
+        showToast(`Đã gộp & xóa ${count} bản trùng giờ`, "Hoàn tác", window.undoLastDelete);
+      };
+
       window.dismissCollisionWarning = function (uid) {
         const row = findRow(uid);
         if (!row) return;
-        row.warnings = row.warnings.filter((w) => w.code !== "prefix11_collision");
+        row.warnings = row.warnings.filter((w) => w.code !== "prefix11_collision" && w.code !== "possible_dup");
         row.collisionInfo = null;
         refreshAfterMutation();
         if (state.inspUid === uid) openInspector(uid);
@@ -2998,16 +4241,17 @@
         if (!row) return;
         state.inspUid = uid;
         const o = row.order;
-        $("inspSourceBadge").textContent = row.source === "B" ? "Web 1 (Mới)" : "File A (Supabase)";
+        $("inspSourceBadge").textContent = row.source === "B" ? "File B (Mới)" : "File A (Supabase)";
         $("inspSourceBadge").className = row.source === "B" ? "pill pill-blue font-mono" : "pill pill-emerald font-mono";
         $("inspTitle").textContent = o.id || "(Không có ID)";
 
+        const hasDupWarn = row.warnings.some((w) => w.code === "prefix11_collision" || w.code === "possible_dup");
         const warnHtml = row.warnings.length
           ? `<div style="background:var(--sb-amber-soft);border:1px solid var(--sb-amber-border);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px;">
               <div style="font-weight:700;font-size:11.5px;color:var(--sb-amber-text);">Cảnh báo cần kiểm tra (${row.warnings.length}):</div>
               ${row.warnings.map((w) => `<div style="font-size:11.5px;color:var(--sb-text-2);">• ${esc(w.msg)}</div>`).join("")}
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
-                ${row.warnings.some((w) => w.code === "prefix11_collision") ? `<button class="btn btn-xs btn-danger" onclick="mergeDuplicateIntoA('${uid}')">Gộp &amp; Xóa bản trùng (giữ ${esc((row.collisionInfo && row.collisionInfo.idA) || "File A")})</button><button class="btn btn-xs" onclick="dismissCollisionWarning('${uid}')">Giữ cả 2 (bỏ cảnh báo)</button>` : ""}
+                ${hasDupWarn ? `<button class="btn btn-xs btn-danger" onclick="mergeDuplicateIntoA('${uid}')">Gộp &amp; Xóa bản trùng (giữ ${esc((row.collisionInfo && row.collisionInfo.idA) || "bản chính")})</button><button class="btn btn-xs" onclick="dismissCollisionWarning('${uid}')">Giữ cả 2 (bỏ cảnh báo)</button>` : ""}
                 ${o.id && o.id.length === 11 ? `<button class="btn btn-xs btn-amber" onclick="padZeroId('${uid}')">Bù số 0 → ${esc(o.id)}0</button>` : ""}
                 ${o.expDate && !C.validateDmy(o.expDate).valid && C.validateDmy(o.expDate).clamped ? `<button class="btn btn-xs btn-amber" onclick="clampExpDate('${uid}')">Sửa expDate → ${C.validateDmy(o.expDate).clamped}</button>` : ""}
               </div>
@@ -3030,33 +4274,39 @@
             </select>`;
           }
           if (k === "pkgId") {
-            const opts = Object.values(state.pkgs).map((p) => `<option value="${esc(p.id)}" ${val === p.id ? "selected" : ""}>${esc(p.id)} — ${esc(C.pkgStr(p))}</option>`).join("");
-            return `<select id="insp_pkgId" class="ctrl" onchange="onInspectorPkgChange(this.value)">
-              <option value="">-- null --</option>${opts}
+            return `<select id="insp_pkgId" class="ctrl" onchange="onInspectorPkgOrQtyChange()">
+              ${buildPkgSelectOptions(val, true)}
             </select>`;
           }
           const displayVal = val === null || val === undefined ? "" : (typeof val === "object" ? JSON.stringify(val) : String(val));
-          return `<input id="insp_${k}" class="ctrl font-mono" value="${esc(displayVal)}" placeholder="${val === null ? 'NULL' : ''}" />`;
+          let extraAttr = "";
+          if (k === "qty") extraAttr = ` onchange="onInspectorPkgOrQtyChange()"`;
+          else if (k === "date" || k === "dateCreated") extraAttr = ` onchange="onInspectorDateChange('${k}')"`;
+          else if (k === "createdTs") extraAttr = ` onchange="onInspectorTsChange()"`;
+          return `<input id="insp_${k}" class="ctrl font-mono" value="${esc(displayVal)}" placeholder="${val === null ? 'NULL' : ''}"${extraAttr} />`;
         };
 
         const groups = [
           { title: "1. Định danh & Khách hàng", keys: ["id", "status", "email", "nickname", "zalo"] },
           { title: "2. Gói cước & Tài chính", keys: ["method", "pkgId", "pkg", "qty", "days", "bonusDays", "totalVnd", "totalCny"] },
-          { title: "3. Ngày giờ UTC+7 & Hạn dùng", keys: ["date", "dateCreated", "createdTs", "expDate", "expFinal", "fulfilledAt", "paidAt"] },
+          { title: "3. Ngày giờ UTC+7 & Hạn dùng", keys: ["date", "dateCreated", "createdTs", "expDate", "expFinal", "fulfilledAt", "paidAt"], actionHtml: `<button type="button" class="btn btn-xs" onclick="recalcInspectorExpDate()" title="Tính lại expDate = ngày tạo + days">↻ Tính expDate</button>` },
           { title: "4. Link Thuê Bao (info1..3)", keys: ["info1", "info2", "info3"] },
           { title: "5. Hệ thống, Lock & Nâng cấp", keys: ["orderType", "needSupport", "reason", "lockInfo", "sourceWeb", "workerUrl", "isUpgrade", "upgradeStatus", "upgradedAt", "pendingUpgrade", "lastMailTrack", "created_at", "updated_at"] }
         ];
 
         const rawDiffHtml = row.rawB
           ? `<details style="border:1px solid var(--sb-border);border-radius:8px;padding:8px 10px;background:var(--sb-surface-2);">
-              <summary style="cursor:pointer;font-size:11.5px;font-weight:600;color:var(--sb-text-2);">Dữ liệu thô gốc từ File B (Web 1)</summary>
+              <summary style="cursor:pointer;font-size:11.5px;font-weight:600;color:var(--sb-text-2);">Dữ liệu thô gốc từ File B</summary>
               <pre class="font-mono" style="font-size:10.5px;overflow:auto;margin:8px 0 0;color:var(--sb-text-muted);">${esc(JSON.stringify(row.rawB, null, 2))}</pre>
             </details>`
           : "";
 
         $("inspBody").innerHTML = warnHtml + groups.map((g) => `
           <div class="field-group">
-            <div class="field-group-title">${g.title}</div>
+            <div class="field-group-title" style="display:flex;justify-content:space-between;align-items:center;">
+              <span>${g.title}</span>
+              ${g.actionHtml || ""}
+            </div>
             ${g.keys.map((k) => `
               <div class="field-row">
                 <label class="field-label"><span>${k}</span><span class="col-type">${(C.COLUMN_META[k] || {}).type || "text"}</span></label>
@@ -3069,37 +4319,147 @@
         $("inspectorBackdrop").classList.remove("hidden");
       };
 
-      window.onInspectorPkgChange = function (pkgId) {
+      window.onInspectorDateChange = function (sourceField) {
+        const row = findRow(state.inspUid);
+        const raw = ($(`insp_${sourceField}`).value || "").trim();
+        const elDate = $("insp_date");
+        const elDateCreated = $("insp_dateCreated");
+        const dt = C.parseVnDateTime(raw, row ? row.order.createdTs : 0);
+        if (!dt.valid || !dt.ts) {
+          elDate.style.borderColor = "var(--sb-red)";
+          elDateCreated.style.borderColor = "var(--sb-red)";
+          showToast("Ngày tạo không hợp lệ (dùng DD/MM/YYYY hoặc DD/MM/YYYY HH:mm)");
+          return;
+        }
+        elDate.style.borderColor = "";
+        elDateCreated.style.borderColor = "";
+        elDate.value = dt.date;
+        elDateCreated.value = dt.dateCreated;
+        $("insp_createdTs").value = String(dt.ts);
+        if ($("insp_created_at") && $("insp_created_at").value.trim()) {
+          $("insp_created_at").value = new Date(dt.ts).toISOString();
+        }
+      };
+
+      window.onInspectorTsChange = function () {
+        const raw = ($("insp_createdTs").value || "").trim();
+        const ts = Number(raw);
+        if (!raw || !isFinite(ts) || ts <= 0) {
+          showToast("createdTs phải là số millisecond dương hợp lệ!");
+          return;
+        }
+        const fmt = C.formatDateTime(Math.round(ts));
+        $("insp_date").value = fmt;
+        $("insp_dateCreated").value = fmt;
+        $("insp_date").style.borderColor = "";
+        $("insp_dateCreated").style.borderColor = "";
+        if ($("insp_created_at") && $("insp_created_at").value.trim()) {
+          $("insp_created_at").value = new Date(Math.round(ts)).toISOString();
+        }
+      };
+
+      window.recalcInspectorExpDate = function () {
+        const ts = Number(($("insp_createdTs").value || "").trim());
+        const days = parseInt($("insp_days").value, 10) || 0;
+        const pkgId = $("insp_pkgId").value;
+        const pk = pkgId ? state.pkgs[pkgId] : null;
+        if (pk && pk.m === 0) {
+          $("insp_expDate").value = "Vĩnh viễn";
+          return;
+        }
+        if (isFinite(ts) && ts > 0 && days > 0) {
+          const bonus = Math.max(0, parseInt($("insp_bonusDays").value, 10) || 0);
+          $("insp_expDate").value = C.addDaysToDmy(C.formatDmy(ts), days + bonus);
+          showToast(`Đã tính expDate = ${$("insp_expDate").value}`);
+        } else {
+          showToast("Cần có createdTs và days > 0 để tính expDate!");
+        }
+      };
+
+      window.onInspectorPkgOrQtyChange = function () {
+        const pkgId = $("insp_pkgId").value;
         if (!pkgId || !state.pkgs[pkgId]) return;
         const pk = state.pkgs[pkgId];
         $("insp_pkg").value = C.pkgStr(pk);
         const qty = Math.max(1, parseInt($("insp_qty").value, 10) || 1);
-        if (pk.m === 0) $("insp_days").value = "";
-        else if (!$("insp_days").value) $("insp_days").value = C.unitDaysOf(pk) * qty;
-        if ($("insp_status").value !== "failed") {
-          $("insp_totalVnd").value = Math.round(pk.vnd * qty);
+        $("insp_qty").value = pk.m === 0 ? 1 : qty;
+        const useQty = pk.m === 0 ? 1 : qty;
+        if (pk.m === 0) {
+          $("insp_days").value = "";
+          if (!$("insp_expDate").value.trim()) $("insp_expDate").value = "Vĩnh viễn";
+        } else {
+          $("insp_days").value = C.unitDaysOf(pk) * useQty;
         }
-        $("insp_totalCny").value = C.isCnyMethod($("insp_method").value) && pk.cny > 0 ? Math.round(pk.cny * qty * 100) / 100 : "";
+        if ($("insp_status").value !== "failed") {
+          $("insp_totalVnd").value = Math.round(pk.vnd * useQty);
+        }
+        $("insp_totalCny").value = C.isCnyMethod($("insp_method").value) && pk.cny > 0 ? Math.round(pk.cny * useQty * 100) / 100 : "";
       };
 
       window.saveInspector = function () {
         const row = findRow(state.inspUid);
         if (!row) return;
+
+        // Chặn tạo mã đơn trùng khi sửa ID trong Inspector
+        const nextId = C.normId($("insp_id").value);
+        if (!nextId) {
+          showToast("Không thể lưu: thiếu mã đơn (id)!");
+          return;
+        }
+        const dupRow = state.result.mergedRows.find((r) => r.uid !== row.uid && C.normId(r.order.id) === nextId);
+        if (dupRow) {
+          showToast(`Không thể lưu: mã đơn ${nextId} đã tồn tại ở File ${dupRow.source}!`);
+          return;
+        }
+
         const o = row.order;
+        const origDate = String(o.date || "");
+        const origDateCreated = String(o.dateCreated || "");
+        const origTs = Number(o.createdTs) || 0;
+        const inputDateVal = ($("insp_date")?.value || "").trim();
+        const inputDateCreatedVal = ($("insp_dateCreated")?.value || "").trim();
+        const inputTsVal = Number(($("insp_createdTs")?.value || "").trim());
+
+        let pendingDateSync = null;
+        if (inputDateVal !== origDate || inputDateCreatedVal !== origDateCreated) {
+          const targetDateStr = inputDateVal !== origDate ? inputDateVal : inputDateCreatedVal;
+          const dtChk = C.parseVnDateTime(targetDateStr, origTs);
+          if (!dtChk.valid || !dtChk.ts) {
+            showToast("Không thể lưu: Ngày tạo không hợp lệ (dùng DD/MM/YYYY hoặc DD/MM/YYYY HH:mm)!");
+            return;
+          }
+          pendingDateSync = dtChk;
+        }
+
         for (const k of C.TARGET_SCHEMA_COLS) {
           const el = $("insp_" + k);
           if (!el) continue;
           const v = el.value.trim();
           const type = (C.COLUMN_META[k] || {}).type || "text";
           if (k === "id") {
-            o.id = C.normId(v);
+            o.id = nextId;
           } else if (type === "bool") {
             o[k] = v === "true";
           } else if (type === "int4" || type === "int8") {
             if (v === "") o[k] = (k === "upgradedAt" || k === "bonusDays") ? 0 : (k === "qty" ? 1 : null);
-            else o[k] = Math.round(Number(v));
+            else {
+              const n = Number(v);
+              if (!isFinite(n)) {
+                showToast(`Giá trị cột ${k} phải là số hợp lệ!`);
+                return;
+              }
+              o[k] = Math.round(n);
+            }
           } else if (type === "float8") {
-            o[k] = v === "" ? null : Math.round(Number(v) * 100) / 100;
+            if (v === "") o[k] = null;
+            else {
+              const n = Number(v);
+              if (!isFinite(n)) {
+                showToast(`Giá trị cột ${k} phải là số hợp lệ!`);
+                return;
+              }
+              o[k] = Math.round(n * 100) / 100;
+            }
           } else if (k === "pendingUpgrade") {
             if (v === "" || v === "null") o[k] = null;
             else { try { o[k] = JSON.parse(v); } catch { o[k] = v; } }
@@ -3109,7 +4469,21 @@
             o[k] = v === "" ? null : v;
           }
         }
-        row.warnings = row.warnings.filter((w) => !["pkg_conflict", "auto_vnd", "clamped_exp_date", "junk_info"].includes(w.code));
+
+        if (pendingDateSync) {
+          o.createdTs = pendingDateSync.ts;
+          o.date = pendingDateSync.date;
+          o.dateCreated = pendingDateSync.dateCreated;
+          if (o.created_at) o.created_at = new Date(pendingDateSync.ts).toISOString();
+        } else if (isFinite(inputTsVal) && inputTsVal > 0 && inputTsVal !== origTs) {
+          const fmt = C.formatDateTime(Math.round(inputTsVal));
+          o.createdTs = Math.round(inputTsVal);
+          o.date = fmt;
+          o.dateCreated = fmt;
+          if (o.created_at) o.created_at = new Date(o.createdTs).toISOString();
+        }
+
+        row.warnings = row.warnings.filter((w) => !["pkg_conflict", "auto_vnd", "clamped_exp_date", "junk_info", "zero_vnd_success", "invalid_date"].includes(w.code));
         closeInspector();
         refreshAfterMutation();
         showToast(`Đã lưu 36 cột cho đơn ${o.id}`);
@@ -3137,11 +4511,12 @@
         $("jsonPreviewText").value = text;
         const kb = (new Blob([text]).size / 1024).toFixed(1);
         $("jsonModalMeta").textContent = `${rep.totalRows} đơn · 36 cột · ${kb} KB`;
+        $("btnModalDedupe").classList.toggle("hidden", rep.duplicateIds.length === 0);
 
         $("jsonSchemaSummary").innerHTML = `
           <div style="border:1px solid ${rep.okToOverwrite ? 'var(--sb-emerald-border)' : 'var(--sb-red-border)'};background:${rep.okToOverwrite ? 'var(--sb-emerald-soft)' : 'var(--sb-red-soft)'};border-radius:8px;padding:10px 12px;font-size:12px;">
             <div style="font-weight:700;margin-bottom:4px;">
-              ${rep.okToOverwrite ? '✔ Đạt chuẩn 100% để upload vào Import JSON & Ghi đè Kho Thật (vpntrinhhg3)' : '✖ Chưa đạt chuẩn — cần xử lý lỗi bên dưới'}
+              ${rep.okToOverwrite ? '✔ Đạt chuẩn 100% để upload vào Import JSON & Ghi đè Kho Thật (vpntrinhhg3)' : '✖ Chưa đạt chuẩn — cần xử lý lỗi bên dưới trước khi xuất'}
             </div>
             <div>• Schema: <strong>${rep.matchedSchemaCols.length}/36</strong> cột chuẩn · Cột legacy: <strong>${rep.legacyColsFound.length}</strong> · Trùng ID: <strong>${rep.duplicateIds.length}</strong> · Khớp dropdown pkg: <strong>${rep.matchedPkgCount}/${rep.totalRows}</strong></div>
             ${rep.fatalErrors.length ? `<div style="color:var(--sb-red-text);margin-top:4px;">Lỗi: ${rep.fatalErrors.map(esc).join(" | ")}</div>` : ""}
@@ -3151,12 +4526,26 @@
         $("jsonModalBackdrop").classList.remove("hidden");
       };
 
+      window.dedupeFromModal = function () {
+        if (!state.result) return;
+        snapshotForUndo("Lọc trùng ID tự động");
+        const { removed } = C.dedupeMergedRowsById(state.result, state.pkgs);
+        refreshAfterMutation();
+        openJsonModal();
+        showToast(`Đã lọc trùng ${removed} dòng ID trùng lặp`, "Hoàn tác", window.undoLastDelete);
+      };
+
       window.closeJsonModal = function () {
         $("jsonModalBackdrop").classList.add("hidden");
       };
 
-      window.copyMergedJson = function () {
+      window.copyMergedJson = function (bypassCheck = false) {
         if (!state.result) return;
+        if (!bypassCheck && state.result.schemaReport && !state.result.schemaReport.okToOverwrite) {
+          openJsonModal();
+          showToast("Phát hiện lỗi schema/trùng ID — kiểm tra trước khi copy!");
+          return;
+        }
         const text = buildExportJson();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => showToast(`Đã copy ${state.result.mergedRows.length} đơn (36 cột) vào Clipboard!`));
@@ -3171,8 +4560,13 @@
         }
       };
 
-      window.downloadMergedJson = function () {
+      window.downloadMergedJson = function (bypassCheck = false) {
         if (!state.result) return;
+        if (!bypassCheck && state.result.schemaReport && !state.result.schemaReport.okToOverwrite) {
+          openJsonModal();
+          showToast("Phát hiện lỗi schema/trùng ID — vui lòng kiểm tra trước khi tải!");
+          return;
+        }
         const text = buildExportJson();
         const blob = new Blob([text], { type: "application/json" });
         const url = URL.createObjectURL(blob);
@@ -3207,50 +4601,142 @@
       };
       window.closeLinkDiffModal = () => $("linkDiffBackdrop").classList.add("hidden");
 
-      // PKGS Config Modal
+      // PKGS Config & Dynamic KV Modal
       function renderPkgsTable() {
         const list = Object.values(state.pkgs);
-        $("pkgsCount").textContent = list.length;
-        $("pkgsTableBody").innerHTML = list.map((p) => `
-          <tr>
-            <td class="font-mono" style="font-weight:700;">${esc(p.id)}</td>
-            <td>${esc(p.n)}</td>
-            <td class="font-mono">${esc(p.d)}</td>
-            <td class="font-mono">${C.fmtVnd(p.vnd)}đ</td>
-            <td class="font-mono">¥${p.cny}</td>
-            <td class="font-mono">${p.m === 0 ? "Vĩnh viễn" : p.m}</td>
-            <td class="font-mono" style="font-size:11px;">${esc(C.pkgStr(p))}</td>
-          </tr>
-        `).join("");
+        updatePkgsHeaderBadge();
+        $("pkgsTableBody").innerHTML = list.map((p) => {
+          const badges = [];
+          if (p.old) badges.push(`<span class="pill pill-amber">Giá cũ</span>`);
+          else if (p.hidden) badges.push(`<span class="pill pill-gray">Ẩn web</span>`);
+          else badges.push(`<span class="pill pill-emerald">Đang bán</span>`);
+          if (p.manual) badges.push(`<span class="pill pill-blue">Thủ công</span>`);
+
+          return `
+            <tr>
+              <td class="font-mono" style="font-weight:700;">${esc(p.id)}</td>
+              <td>${esc(p.n)}</td>
+              <td class="font-mono">${esc(p.d)}</td>
+              <td class="font-mono">${C.fmtVnd(p.vnd)}đ</td>
+              <td class="font-mono">¥${p.cny}</td>
+              <td class="font-mono">${p.m === 0 ? "Vĩnh viễn" : p.m}</td>
+              <td><div style="display:flex;gap:3px;flex-wrap:wrap;">${badges.join("")}</div></td>
+              <td class="font-mono" style="font-size:11px;">${esc(C.pkgStr(p))}</td>
+              <td>
+                <div style="display:inline-flex;gap:3px;">
+                  <button class="btn btn-xs" onclick="editPkgForm('${esc(p.id)}')">Sửa</button>
+                  <button class="btn btn-xs btn-danger" onclick="deletePkg('${esc(p.id)}')">✕</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        const btnRedetect = $("btnRedetectB");
+        if (btnRedetect) {
+          const hasB = Boolean(state.result && state.result.newRows.length > 0);
+          btnRedetect.classList.toggle("hidden", !hasB);
+        }
       }
 
       window.openPkgsModal = function () {
+        $("pkgsApiUrlInput").value = state.pkgsCfg.apiUrl || C.DEFAULT_PKGS_URL;
+        $("pkgsAutoSyncChk").checked = state.pkgsCfg.autoSync !== false;
         renderPkgsTable();
         $("pkgsModalBackdrop").classList.remove("hidden");
       };
       window.closePkgsModal = () => $("pkgsModalBackdrop").classList.add("hidden");
 
-      window.applyPkgsImport = function () {
+      window.editPkgForm = function (id) {
+        const p = state.pkgs[id];
+        if (!p) return;
+        state.editingPkgId = id;
+        $("pkgFormTitle").textContent = `Đang sửa gói: ${id}`;
+        $("pkgFormId").value = p.id;
+        $("pkgFormId").disabled = true;
+        $("pkgFormName").value = p.n;
+        $("pkgFormData").value = p.d;
+        $("pkgFormVnd").value = p.vnd;
+        $("pkgFormCny").value = p.cny;
+        $("pkgFormM").value = p.m;
+        $("pkgFormOld").checked = Boolean(p.old);
+        $("pkgFormHidden").checked = Boolean(p.hidden);
+        $("btnCancelPkgEdit").classList.remove("hidden");
+      };
+
+      window.resetPkgForm = function () {
+        state.editingPkgId = null;
+        $("pkgFormTitle").textContent = "Thêm / Sửa nhanh 1 gói (tự lưu localStorage)";
+        $("pkgFormId").value = "";
+        $("pkgFormId").disabled = false;
+        $("pkgFormName").value = "";
+        $("pkgFormData").value = "";
+        $("pkgFormVnd").value = "";
+        $("pkgFormCny").value = "";
+        $("pkgFormM").value = "1";
+        $("pkgFormOld").checked = false;
+        $("pkgFormHidden").checked = false;
+        $("btnCancelPkgEdit").classList.add("hidden");
+      };
+
+      window.savePkgFromForm = function () {
+        const id = ($("pkgFormId").value || "").trim();
+        const n = ($("pkgFormName").value || "").trim();
+        const d = ($("pkgFormData").value || "").trim();
+        const vnd = Number($("pkgFormVnd").value);
+        const cny = Number($("pkgFormCny").value || 0);
+        const mRaw = $("pkgFormM").value.trim();
+        const m = mRaw === "" ? 1 : Number(mRaw);
+
+        if (!id || !n || !isFinite(vnd) || vnd < 0 || !isFinite(m) || m < 0) {
+          showToast("Vui lòng nhập đúng pkgId, Tên gói, VND và Chu kỳ!");
+          return;
+        }
+        const entry = C.normalizePkgEntry({
+          id,
+          n,
+          d,
+          vnd,
+          cny: isFinite(cny) ? cny : 0,
+          m,
+          old: $("pkgFormOld").checked,
+          hidden: $("pkgFormHidden").checked,
+          manual: true
+        });
+        if (!entry) {
+          showToast("pkgId không hợp lệ!");
+          return;
+        }
+        state.pkgs[entry.id] = entry;
+        savePkgsToStorage();
+        resetPkgForm();
+        renderPkgsTable();
+        if (state.result) refreshAfterMutation();
+        showToast(`Đã lưu gói ${entry.id} vào bảng PKGS!`);
+      };
+
+      window.deletePkg = function (id) {
+        if (!state.pkgs[id]) return;
+        delete state.pkgs[id];
+        if (state.editingPkgId === id) resetPkgForm();
+        savePkgsToStorage();
+        renderPkgsTable();
+        if (state.result) refreshAfterMutation();
+        showToast(`Đã xóa gói ${id} khỏi bảng PKGS`);
+      };
+
+      window.applyPkgsImport = function (mode = "merge") {
         const raw = $("pkgsImportInput").value.trim();
-        if (!raw) return;
+        if (!raw) {
+          showToast("Vui lòng dán JSON gói trước!");
+          return;
+        }
         try {
-          const arr = JSON.parse(raw);
-          if (!Array.isArray(arr)) throw new Error("Phải là mảng JSON");
-          const next = { ...state.pkgs };
-          arr.forEach((p) => {
-            if (p && p.id) {
-              next[p.id] = {
-                id: p.id,
-                n: p.name || p.n || "",
-                d: p.data || p.d || "",
-                vnd: Number(p.vnd) || 0,
-                cny: Number(p.cny) || 0,
-                m: p.m !== undefined ? Number(p.m) : (p.time === "lifetime" ? 0 : Number(p.time) || 1),
-                old: Boolean(p.old)
-              };
-            }
-          });
-          state.pkgs = next;
+          const parsed = JSON.parse(raw);
+          const list = C.extractPackagesPayload(parsed);
+          if (!list.length) throw new Error("Không tìm thấy gói hợp lệ trong JSON");
+          state.pkgs = C.mergeSyncedPkgs(state.pkgs, list, mode);
+          savePkgsToStorage();
           renderPkgsTable();
           if (state.result) refreshAfterMutation();
           showToast(`Đã cập nhật bảng PKGS (${Object.keys(state.pkgs).length} gói)`);
@@ -3259,16 +4745,68 @@
         }
       };
 
-      window.resetDefaultPkgs = function () {
-        state.pkgs = JSON.parse(JSON.stringify(C.DEFAULT_PKGS));
-        renderPkgsTable();
-        if (state.result) refreshAfterMutation();
-        showToast("Đã khôi phục 11 gói chuẩn mặc định");
+      window.copyCurrentPkgsJson = function () {
+        const arr = Object.values(state.pkgs).map((p) => ({
+          id: p.id, name: p.n, data: p.d, vnd: p.vnd, cny: p.cny,
+          time: p.m === 0 ? "lifetime" : p.m, old: p.old || undefined, hidden: p.hidden || undefined
+        }));
+        const txt = JSON.stringify(arr, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast("Đã copy JSON PKGS hiện tại!"));
+        }
       };
 
-      window.toggleImportDock = () => $("importDock").classList.toggle("hidden");
-      window.ensureDockOpen = () => $("importDock").classList.remove("hidden");
-      window.toggleSidebar = () => $("sidebar").classList.toggle("collapsed");
+      window.resetDefaultPkgs = function () {
+        state.pkgs = JSON.parse(JSON.stringify(C.DEFAULT_PKGS));
+        state.pkgsCfg.lastSyncOk = false;
+        savePkgsToStorage();
+        saveCfgToStorage();
+        resetPkgForm();
+        renderPkgsTable();
+        if (state.result) refreshAfterMutation();
+        showToast(`Đã khôi phục ${Object.keys(state.pkgs).length} gói mặc định`);
+      };
+
+      window.redetectFileBPackages = function () {
+        if (!state.result) return;
+        let updated = 0;
+        for (const r of state.result.mergedRows) {
+          if (r.source !== "B" || !r.rawB) continue;
+          const info = C.detectPackage(r.rawB, state.pkgs, r.order.createdTs);
+          if (info.pkgId && state.pkgs[info.pkgId]) {
+            const changed = r.order.pkgId !== info.pkgId || r.order.pkg !== info.pkg || r.order.totalVnd !== info.totalVnd || r.order.days !== info.days;
+            r.order.pkgId = info.pkgId;
+            r.order.qty = info.qty;
+            r.order.pkg = info.pkg;
+            r.order.totalVnd = info.totalVnd;
+            r.order.totalCny = info.totalCny;
+            r.order.days = info.days;
+            r.warnings = r.warnings.filter((w) => !["unknown_pkg", "pkg_conflict", "auto_vnd"].includes(w.code)).concat(info.warnings);
+            if (changed) updated++;
+          }
+        }
+        refreshAfterMutation();
+        showToast(`Đã quét lại PKGS cho File B: cập nhật ${updated} đơn`);
+      };
+
+      window.toggleImportDock = () => {
+        const dock = $("importDock");
+        const bar = $("importCollapsedBar");
+        const willOpen = dock.classList.contains("hidden");
+        dock.classList.toggle("hidden", !willOpen);
+        if (state.result) bar.classList.toggle("hidden", willOpen);
+      };
+      window.ensureDockOpen = () => {
+        $("importDock").classList.remove("hidden");
+        $("importCollapsedBar").classList.add("hidden");
+      };
+      window.toggleSidebar = (forceClose = false) => {
+        const sb = $("sidebar");
+        const bd = $("sidebarMobileBackdrop");
+        const collapse = forceClose ? true : !sb.classList.contains("collapsed");
+        sb.classList.toggle("collapsed", collapse);
+        bd.classList.toggle("open", !collapse);
+      };
 
       window.clearInputs = function () {
         $("inputA").value = "";
@@ -3276,7 +4814,7 @@
         $("fileA").value = "";
         $("fileB").value = "";
         $("fileALabel").textContent = "Kéo thả file Backup JSON vào đây hoặc bấm chọn file...";
-        $("fileBLabel").textContent = "Kéo thả file Web 1 Raw JSON vào đây hoặc bấm chọn file...";
+        $("fileBLabel").textContent = "Kéo thả file JSON thô vào đây hoặc bấm chọn file...";
         $("fileAStatus").textContent = "0 đơn";
         $("fileBStatus").textContent = "0 đơn";
         state.rawA = null;
@@ -3284,24 +4822,232 @@
         state.result = null;
         state.selectedUids.clear();
         state.lastUndo = null;
+        $("importDock").classList.remove("hidden");
+        $("importCollapsedBar").classList.add("hidden");
         ["kpiTotalA", "kpiTotalB", "kpiNewB", "kpiExact", "kpiSmartZero", "kpiWarnings", "cntViewNew", "cntViewWarnings", "cntViewMatched", "cntViewOnlyA", "cntViewAll"].forEach((id) => {
           $(id).textContent = "0";
         });
+        $("kpiSubA").textContent = "0 đơn success · 0đ";
+        $("kpiSubB").textContent = "Trùng nội bộ: 0";
+        $("kpiSubNewB").textContent = "0 đơn success · 0đ";
+        $("kpiSubMatched").textContent = "0 exact · 0 bù 0";
+        $("kpiSubMerged").textContent = "0 đơn success · 0đ";
+        $("kpiSubWarn").textContent = "0 đơn cần rà soát";
         $("reconcileFormula").classList.add("hidden");
+        $("btnQuickBatchDedupe").classList.add("hidden");
+        $("btnBatchClampDates").classList.add("hidden");
         $("bulkBar").classList.add("hidden");
         $("schemaBadge").className = "pill pill-gray";
         $("schemaBadge").textContent = "Chưa nạp dữ liệu";
+        $("sidebarSchemaLines").textContent = "Chờ nạp dữ liệu để kiểm tra 36 cột...";
         $("btnPreviewJson").disabled = true;
         $("btnCopyJson").disabled = true;
         $("btnExportJson").disabled = true;
         renderGrid();
       };
 
+      // Add New Order Modal & Handlers
+      let addUidCounter = 1;
+      function ensureResultInitialized() {
+        if (!state.result) {
+          state.result = C.reconcileAndMerge([], [], state.pkgs);
+        }
+      }
+
+      function existingOrderIdsSet() {
+        const set = new Set();
+        if (state.result && Array.isArray(state.result.mergedRows)) {
+          state.result.mergedRows.forEach((r) => {
+            if (r.order && r.order.id) set.add(C.normId(r.order.id));
+          });
+        }
+        return set;
+      }
+
+      window.regenAddOrderId = function () {
+        $("addOrdId").value = C.generateOrderId(existingOrderIdsSet());
+      };
+
+      window.onAddOrderDateChange = function () {
+        const raw = ($("addOrdDate").value || "").trim();
+        const badge = $("addOrdTsPreview");
+        const dt = C.parseVnDateTime(raw);
+        if (!dt.valid || !dt.ts) {
+          badge.className = "pill pill-red font-mono";
+          badge.textContent = "Ngày không hợp lệ";
+          return;
+        }
+        badge.className = "pill pill-blue font-mono";
+        badge.textContent = `ts: ${dt.ts} · ${C.formatDmy(dt.ts)}`;
+
+        const pkgId = $("addOrdPkgId").value;
+        const pk = pkgId ? state.pkgs[pkgId] : null;
+        if (pk && pk.m === 0) {
+          $("addOrdExpDate").value = "Vĩnh viễn";
+        } else {
+          const days = parseInt($("addOrdDays").value, 10) || 0;
+          const bonus = Math.max(0, parseInt($("addOrdBonusDays").value, 10) || 0);
+          if (days > 0) {
+            $("addOrdExpDate").value = C.addDaysToDmy(C.formatDmy(dt.ts), days + bonus);
+          }
+        }
+      };
+
+      window.onAddOrderDaysChange = function () {
+        const raw = ($("addOrdDate").value || "").trim();
+        const dt = C.parseVnDateTime(raw);
+        const days = parseInt($("addOrdDays").value, 10) || 0;
+        const bonus = Math.max(0, parseInt($("addOrdBonusDays").value, 10) || 0);
+        if (dt.valid && dt.ts && days > 0) {
+          $("addOrdExpDate").value = C.addDaysToDmy(C.formatDmy(dt.ts), days + bonus);
+        }
+      };
+
+      window.onAddOrderPkgOrQtyChange = function () {
+        const pkgId = $("addOrdPkgId").value;
+        const pk = pkgId ? state.pkgs[pkgId] : null;
+        const status = $("addOrdStatus").value;
+        const method = $("addOrdMethod").value;
+        let qty = Math.max(1, parseInt($("addOrdQty").value, 10) || 1);
+
+        if (!pk) return;
+        if (pk.m === 0) {
+          qty = 1;
+          $("addOrdQty").value = "1";
+          $("addOrdDays").value = "";
+          $("addOrdExpDate").value = "Vĩnh viễn";
+        } else {
+          const days = C.unitDaysOf(pk) * qty;
+          $("addOrdDays").value = String(days);
+          const dt = C.parseVnDateTime($("addOrdDate").value);
+          if (dt.valid && dt.ts) {
+            const bonus = Math.max(0, parseInt($("addOrdBonusDays").value, 10) || 0);
+            $("addOrdExpDate").value = C.addDaysToDmy(C.formatDmy(dt.ts), days + bonus);
+          }
+        }
+
+        $("addOrdVnd").value = status === "failed" ? "0" : String(Math.round(pk.vnd * qty));
+        $("addOrdCny").value = C.isCnyMethod(method) && pk.cny > 0 ? String(Math.round(pk.cny * qty * 100) / 100) : "";
+      };
+
+      window.openAddOrderModal = function () {
+        const sel = $("addOrdPkgId");
+        const firstActive = Object.values(state.pkgs).find((p) => !p.old && !p.hidden);
+        const defPkgId = firstActive ? firstActive.id : (Object.keys(state.pkgs)[0] || "");
+        sel.innerHTML = buildPkgSelectOptions(defPkgId, true);
+
+        window.regenAddOrderId();
+        $("addOrdStatus").value = "success";
+        $("addOrdEmail").value = "";
+        $("addOrdMethod").value = "Ngân hàng VN";
+        $("addOrdQty").value = "1";
+        $("addOrdBonusDays").value = "0";
+        $("addOrdInfo1").value = "";
+        $("addOrdNickname").value = "";
+        $("addOrdZalo").value = "";
+        $("addOrdDate").value = C.formatDateTime(Date.now());
+        window.onAddOrderPkgOrQtyChange();
+        window.onAddOrderDateChange();
+
+        $("addOrderModalBackdrop").classList.remove("hidden");
+        setTimeout(() => $("addOrdEmail").focus(), 30);
+      };
+
+      window.closeAddOrderModal = () => $("addOrderModalBackdrop").classList.add("hidden");
+
+      window.submitAddOrder = function (keepOpen = false) {
+        ensureResultInitialized();
+        const id = C.normId($("addOrdId").value);
+        if (!id) {
+          showToast("Vui lòng nhập Mã đơn (id)!");
+          return;
+        }
+        if (existingOrderIdsSet().has(id)) {
+          showToast(`Mã đơn ${id} đã tồn tại trong danh sách!`);
+          return;
+        }
+
+        const out = C.createNewOrderRecord({
+          id,
+          status: $("addOrdStatus").value,
+          email: $("addOrdEmail").value,
+          method: $("addOrdMethod").value,
+          pkgId: $("addOrdPkgId").value,
+          qty: $("addOrdQty").value,
+          date: $("addOrdDate").value,
+          expDate: $("addOrdExpDate").value,
+          days: $("addOrdDays").value,
+          bonusDays: $("addOrdBonusDays").value,
+          totalVnd: $("addOrdVnd").value,
+          totalCny: $("addOrdCny").value,
+          info1: $("addOrdInfo1").value,
+          nickname: $("addOrdNickname").value,
+          zalo: $("addOrdZalo").value
+        }, state.pkgs);
+
+        if (!out.ok) {
+          showToast(out.error);
+          return;
+        }
+
+        snapshotForUndo(`Thêm đơn ${out.order.id}`);
+        const newRow = {
+          uid: `manual_${Date.now()}_${addUidCounter++}`,
+          source: "B",
+          order: out.order,
+          warnings: [],
+          rawA: null,
+          rawB: null,
+          matchInfo: null,
+          collisionInfo: null
+        };
+        state.result.mergedRows.unshift(newRow);
+        if (["matched", "only_in_a"].includes(state.activeView)) {
+          state.activeView = "new";
+          setActiveView("new");
+        }
+        refreshAfterMutation();
+
+        if (keepOpen) {
+          window.regenAddOrderId();
+          $("addOrdEmail").value = "";
+          $("addOrdInfo1").value = "";
+          $("addOrdNickname").value = "";
+          $("addOrdZalo").value = "";
+          showToast(`Đã thêm ${out.order.id} (ts: ${out.order.createdTs}) — tiếp tục nhập đơn mới`, "Hoàn tác", window.undoLastDelete);
+          $("addOrdEmail").focus();
+        } else {
+          closeAddOrderModal();
+          showToast(`Đã thêm đơn ${out.order.id} (${out.order.date})`, "Hoàn tác", window.undoLastDelete);
+        }
+      };
+
+      // Keyboard shortcuts: Esc đóng Drawer/Modal, Ctrl+Z hoàn tác
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (!$("inspectorBackdrop").classList.contains("hidden")) closeInspector();
+          else if (!$("addOrderModalBackdrop").classList.contains("hidden")) closeAddOrderModal();
+          else if (!$("jsonModalBackdrop").classList.contains("hidden")) closeJsonModal();
+          else if (!$("pkgsModalBackdrop").classList.contains("hidden")) closePkgsModal();
+          else if (!$("linkDiffBackdrop").classList.contains("hidden")) closeLinkDiffModal();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+          const tag = (document.activeElement && document.activeElement.tagName) || "";
+          if (!["INPUT", "TEXTAREA", "SELECT"].includes(tag) && state.lastUndo) {
+            e.preventDefault();
+            window.undoLastDelete();
+          }
+        }
+      });
+
       // Init
       setupDropzone("dropA", "fileA", "inputA", "fileALabel", "fileAStatus", "A");
       setupDropzone("dropB", "fileB", "inputB", "fileBLabel", "fileBStatus", "B");
+      if (window.innerWidth <= 960) $("sidebar").classList.add("collapsed");
       renderPkgsTable();
       renderGrid();
+      if (state.pkgsCfg.autoSync !== false) {
+        window.syncPkgsFromKv(true);
+      }
     })();
   </script>
 </body>
